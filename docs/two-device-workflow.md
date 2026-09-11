@@ -39,3 +39,5 @@ git push origin main
 ## Local-only files
 
 Keep `.env.local`, Google service-account JSON files, and `.claude/settings.local.json` only on the computer where they are needed. These files are ignored by Git and are never shared through the repository. Copy only the required secret configuration manually through a secure channel.
+
+For the deployed site, store the Base64-encoded service-account JSON in the hosting provider's `GOOGLE_SERVICE_ACCOUNT_KEY_BASE64` environment variable. Use the same `GOOGLE_SEARCH_CONSOLE_SITE_URL` and `SEARCH_CONSOLE_API_TOKEN` there. Environment variables are shared through the deployment provider, not Git.

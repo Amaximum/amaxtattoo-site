@@ -21,9 +21,11 @@ export async function GET(request: NextRequest) {
   }
 
   const keyFile = process.env.GOOGLE_SERVICE_ACCOUNT_KEY_FILE;
+  const serviceAccountKeyBase64 =
+    process.env.GOOGLE_SERVICE_ACCOUNT_KEY_BASE64;
   const siteUrl = process.env.GOOGLE_SEARCH_CONSOLE_SITE_URL;
 
-  if (!keyFile || !siteUrl) {
+  if ((!keyFile && !serviceAccountKeyBase64) || !siteUrl) {
     return NextResponse.json(
       { error: "Search Console API is not configured" },
       { status: 503 }
@@ -31,8 +33,14 @@ export async function GET(request: NextRequest) {
   }
 
   try {
+    const credentials = serviceAccountKeyBase64
+      ? JSON.parse(
+          Buffer.from(serviceAccountKeyBase64, "base64").toString("utf8")
+        )
+      : undefined;
     const auth = new google.auth.GoogleAuth({
       keyFile,
+      credentials,
       scopes: ["https://www.googleapis.com/auth/webmasters.readonly"],
     });
     const searchConsole = google.searchconsole({ version: "v1", auth });
