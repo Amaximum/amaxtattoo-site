@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(ls c:/Users/maxim/Desktop/Amax-Tattoo/.env*)"
-    ]
-  }
-}
