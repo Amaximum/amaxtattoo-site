@@ -73,7 +73,9 @@ test("late receipt survives navigation and a temporary error, never resubmits an
     acceptedBooking(id, true);
     syncAnalytics(true, "https://www.amaxtattoo.com/contact");
     assert.equal(leads().length, 1);
-    assert.deepEqual(calls, Array(3).fill(["/api/booking", "GET", id]));
+    assert.deepEqual(calls.map(([, ...rest]) => rest), Array(3).fill(["GET", id]));
+    assert.ok(calls.every(([url]) => /^\/api\/booking\?check=[0-9a-f-]{36}$/.test(url)));
+    assert.equal(new Set(calls.map(([url]) => url)).size, 3);
     assert.equal(JSON.stringify(window.dataLayer).includes(id), false);
     assert.equal(Object.keys(storage).some((key) => key.includes(id)), false);
     acceptedBooking(crypto.randomUUID(), false);

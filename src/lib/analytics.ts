@@ -11,6 +11,17 @@ type TattooEvent =
 
 const container = "GTM-KMQKQZBJ";
 const disableKey = "ga-disable-G-BRPQCSC31S";
+export const consentKey = "amax-tattoo:analytics";
+// Runs in <head> so a saved choice hides the server-rendered prompt before first paint without
+// blocking the parser mid-body. Consent itself still requires readChoice and syncAnalytics.
+export const consentPromptScript = `try {
+  if (["allow", "decline"].includes(localStorage.getItem(${JSON.stringify(consentKey)}))) {
+    document.documentElement.dataset.analyticsChoice = "saved";
+  }
+} catch (error) {
+  if (!(error instanceof DOMException)) throw error;
+  console.warn("Cookie choice could not be read before display.");
+}`;
 const denied = {
   analytics_storage: "denied",
   ad_storage: "denied",
@@ -89,7 +100,8 @@ function scheduleCheck(id: string, expires: number, stored: boolean, attempt = 0
     }
     let received = false;
     try {
-      const response = await fetch("/api/booking", {
+      // A unique query keeps this private, header-keyed check out of any shared CDN cache entry.
+      const response = await fetch(`/api/booking?check=${crypto.randomUUID()}`, {
         method: "GET", cache: "no-store", credentials: "same-origin",
         headers: { "Idempotency-Key": id }, signal: AbortSignal.timeout(10000),
       });

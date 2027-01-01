@@ -112,7 +112,7 @@ export default function Home() {
             fetchPriority="high"
             decoding="sync"
             sizes="(min-width: 1152px) 460px, (min-width: 768px) 41vw, (min-width: 480px) 440px, 92vw"
-            className="mx-auto h-auto w-full max-w-[440px] rounded-3xl shadow-2xl shadow-black/40 md:max-w-none"
+            className="mx-auto h-auto w-full max-w-[440px] rounded-3xl md:max-w-none"
           />
         </div>
       </section>

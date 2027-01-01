@@ -8,6 +8,19 @@
   --accent-mid: #9333ea;
 }
 
+/* next/font's "Geist Fallback" only maps Arial Regular, so bold text is synthesized and renders
+   narrower than Geist until the web font arrives. A metric-matched Arial Bold face keeps the swap
+   from shifting the header and hero actions. */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 900;
+  ascent-override: 98.53%;
+  descent-override: 28.92%;
+  line-gap-override: 0%;
+  size-adjust: 102%;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -33,6 +46,10 @@ main, footer {
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 
+html[data-analytics-choice] .consent-prompt {
+  display: none;
+}
+
 /* Skip layout of offscreen sections until needed, but always resolve anchor destinations. */
 @media screen {
   html:not(:has(:target)) #main > :is(#about, #faq, #locations, #services, #booking):not(:focus-within) {
@@ -48,6 +65,68 @@ main, footer {
 .site-header {
   container: masthead / inline-size;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  transition: background-color .3s ease;
+}
+
+/* Blur lives on a pseudo-element: a backdrop-filter on the header itself would become the
+   containing block of the fixed mobile action bar. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: rgb(3 2 10 / .82);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  transition: opacity .3s ease;
+}
+
+.site-header[data-scrolled] {
+  background-color: transparent;
+}
+
+.site-header[data-scrolled]::before {
+  opacity: 1;
+}
+
+.site-logo {
+  transform-origin: left center;
+  transition: transform .3s ease;
+}
+
+/* The committed logo sits on black. Both layers crop it to the mark (60,14 362x346 of 506x379) in a
+   362x346 footprint: the filtered layer gives the soft edge real alpha, the clipped layer the opaque body. */
+.amax-mark {
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--mark-h, 50px) * 362 / 346);
+  height: var(--mark-h, 50px);
+}
+
+.amax-mark > img {
+  position: absolute;
+  top: calc(var(--mark-h, 50px) * -14 / 346);
+  left: 0;
+  width: 100%;
+  height: calc(var(--mark-h, 50px) * 379 / 346);
+  max-width: none;
+  object-fit: cover;
+  object-position: 41.667% 0;
+}
+
+.amax-mark-glow {
+  filter: url(#amax-alpha);
+}
+
+.amax-mark-core {
+  clip-path: url(#amax-silhouette);
+}
+
+.site-header[data-scrolled] .site-logo {
+  transform: scale(.84);
 }
 
 #mobile-menu {
@@ -87,7 +166,7 @@ main, footer {
 }
 
 @container masthead (width < 18rem) {
-  .site-header img { width: 44px; }
+  .site-header img { height: 40px; }
   .header-actions { gap: 4px; }
   .header-actions a { padding-inline: 6px; }
   .action-detail { display: none; }
@@ -167,6 +246,18 @@ main, footer {
   }
 }
 
+/* Tactile feedback: lift and glow on pointer hover, a slight press on tap; transforms never shift layout. */
+.primary-cta, .secondary-cta, .gallery-control {
+  transition: color .2s, background-color .2s, border-color .2s, box-shadow .25s, transform .2s;
+}
+.primary-cta:not(:disabled):active, .secondary-cta:active, .gallery-control:active { transform: scale(.98); }
+@media (hover: hover) {
+  .primary-cta:not(:disabled):hover, .secondary-cta:hover { transform: translateY(-1px); }
+  .primary-cta:not(:disabled):hover { box-shadow: 0 8px 28px #7c3aed59; }
+  button.photo-swipe img, .portfolio-thumb img { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  button.photo-swipe:hover img, .portfolio-thumb:hover img { transform: scale(1.03); }
+}
+
 html:has(.photo-viewer[open]) {
   overflow: hidden;
 }
@@ -234,14 +325,11 @@ input[type="date"] {
    MESH GRADIENT HERO
    ===================== */
 
+/* Pre-rendered from four radial gradients (20% 10% violet .22/50%, 80% 20% purple .12/45%, 60% 90% indigo .10/45%, 10% 80% violet .08/40%): identical look, far cheaper first paint on mobile. */
 .hero-mesh {
-  background:
-    radial-gradient(ellipse at 20% 10%, rgba(124, 58, 237, 0.22) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 45%),
-    radial-gradient(ellipse at 60% 90%, rgba(79, 70, 229, 0.1) 0%, transparent 45%),
-    radial-gradient(ellipse at 10% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
-    #03020a;
+  background: #03020a url("data:image/webp;base64,UklGRhwFAABXRUJQVlA4TBAFAAAvP8APAAGGbdtGglO7RpD9J+57zwAR/Z+AzAYuATCzqjbITEmyPXNqsdSpeRT8CYB7GHuX3IrRaiBtm1KMAGMxBWK6kjQZqGnbgDGE8qc8/oEYkP4nAEgSQLwFLBB1ePy2tmVJtm1bOdilv777Y+YxhgiF7o3onAHTBBhAiOD0cn59TIABhACpwQQIsm06h/urniDbZrvN/QEXE/CP/cu+8kd+8av93R/9FT/of/R1vlT5n5MSKfkfpES+nuROVqxnGcPyVKw+7z4c593E/HPwOX7ABw42B09631Fi9YGj/+7mfLCGx6t7HzjYW8s6Ck+FTXP4NPqouFPZG2c42D8CjvGrKsaUp7jL/HR/3h3/887ug7MD4QjfcDj7MVbaNCfE2P3JOk1XCPyBGL+36Zrkbocg/JHNPt1tDFERIhzE2RyZLChlDUtunkoyq0SIFCICZ2/LURHjQ4XI2m0HZ3Pa9UF7Pc1jIeeNpJLYOLQ/0MgwjYiInHV0KrdKcUQSKzbENk/5Ba+uZ3Gj5V/yryx2hsuu3BFLXgrpb/dKlfXQUglnH/4kdbHcxoIIyvzz/mztwNkq+debHdPwLwixRAQWhPi8EfPbk8pG9lUIKRGBJUQIjiI1VFiJ7US+8S8WQohIiRARFR+k7kQhy8aWkxAlM5FCIBTi+SFHoZ2GsPEbSYh/sWcC8U8iUDm2G97HumuwiXxDPVLHIKRCBJb4yY9ECd+DMSq8QoQlIhVOSwk8ZT3G/UeCkHp+x5mtQUQsj3Vs5C50pSxC/PYnCfWIcQeZFbdYIZwSY+QJOfjjMjVzcV1YHGNKsJ4K2x+coYQVTmLMEAXljj3xwHoqxW3sIazcSWJPEILSxTEtsTyVImsP86Bi/j0RinYZ43KrVLL4xpmxT1vIwR4E62Z9CGu4U7E8JBt6iGnc2ehjB8tNub6jhHWnkvJyfhxOW9gnxkChzkUJlntJybLV0YTADmzzEMrLFe4lVsIhbYzxtOKwJ2Lh3sON4k6Jyq0StvmebEfM90TdOMbCEip3Sgo7PUTF68s0rI9Xm4o7JUtC6gxl3JM1yGTBB6F9XdptkYoo2E3MNpooMmR4tcsuUbmlhJiniL0dFGFN2nmhaFRuy52QuhDjRpMS98K35hCFLv5yWyQqrmP+G0eLewn6W3t1N5aoVFJyIQTbeNqipE9v5+IvGm/Ko1KCNKJinPE3QvvYcEOrVngsJKSMhZTrTj1LdHu9jG1XpKKCNIHb5aFyL/PmDEWr3gWLp56UmKd+e/VUqBtFu652+aikBGlxWUNcV/Rx2YXStdkVJMRYkTItY02oB1LikeVnK1jGLT2ZNmpI8ZAhlWib/Z68jzaNQNFoaEpYeCAq+fB9uvfwPt0X3nDOp2lbm/6TKPEQd+KwP0wOPvb9wRk4x1tpaFi3HGPZzT7ay7u9N7xpdqMVbV6PniQNzcbnop1yL9MtaHShh9RtfFIcbdp7WHecJuFoLzb+Mq9sBLY2njZtNrRWLtv8nNJIIT1o03b1sfHRfr7RBTkeBw37+MkPC/XI/RqaaqGM7bIv1jA/D3LfIa+91R3y8IaDdnnfV4W05k3T9IW6je3XrnbKQxSaN03Tk6P/NfmliRfLtOmtZ5o3969bJbMSGpr2pmmalkl+BalZuO2GhjdN08beeIZCrp77Nr+lsA8aemsa2tEQP121QocigY0+xg3VB5tCJiUXieu43sam8TbvE0i4kRk=") 0 0 / 100% 100% no-repeat;
 }
+
 
 /* =====================
    GLASSMORPHISM
@@ -404,6 +492,7 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .amx-toggle { visibility: hidden; }
   *, *::before, *::after {
     animation: none;
     transition-duration: 0s;

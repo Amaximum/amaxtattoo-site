@@ -7,13 +7,18 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { AnalyticsConsent } from "@/components/analytics-consent";
 import { BookingNavigation } from "@/components/booking-navigation";
+import { SeasonalEffects } from "@/components/seasonal-effects";
 import { siteConfig } from "@/content/site-content";
+import { consentPromptScript } from "@/lib/analytics";
 import { generateOrganizationSchema } from "@/lib/schema";
 
+// Fonts are not preloaded: the hero photo is the LCP element, and fonts arriving during the
+// first layout force a relayout that delays first paint. next/font fallbacks keep the swap small.
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
   display: "swap",
+  preload: false,
 });
 
 const playfair = Playfair_Display({
@@ -22,6 +27,7 @@ const playfair = Playfair_Display({
   display: "swap",
   weight: "700",
   style: ["normal", "italic"],
+  preload: false,
 });
 
 export const viewport: Viewport = { viewportFit: "cover" };
@@ -52,8 +58,9 @@ export default function RootLayout({
   const orgSchema = generateOrganizationSchema(siteConfig.domain, siteConfig.brand, siteConfig.telephone);
 
   return (
-    <html lang="en-CA" data-scroll-behavior="smooth">
+    <html lang="en-CA" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: consentPromptScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
@@ -69,6 +76,7 @@ export default function RootLayout({
           {children}
           <SiteFooter />
         </BookingNavigation>
+        <SeasonalEffects />
       </body>
     </html>
   );

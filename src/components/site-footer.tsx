@@ -1,9 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
 import { mainNav, siteConfig } from "@/content/site-content";
 import { StudioPhone } from "@/components/studio-phone";
 import { AnalyticsConsent } from "@/components/analytics-consent";
 import { BookingLink } from "@/components/booking-navigation";
+import { SeasonalToggle } from "@/components/seasonal-effects";
+import { LogoMark } from "@/components/site-header";
 
 export function SiteFooter() {
   return (
@@ -19,16 +20,11 @@ export function SiteFooter() {
         {/* Brand */}
         <div>
           <div className="flex items-center gap-3">
-            <Image
-              src="/logotip.png"
-              alt=""
-              width={56}
-              height={56}
-              className="h-14 w-14 object-contain"
-            />
+            <LogoMark sizes="120px" className="[--mark-h:64px]" />
             <span className="font-display text-lg font-bold tracking-wider text-white">
               {siteConfig.brand}
             </span>
+            <span data-amx-slot="mascot" aria-hidden="true" className="ml-auto" />
           </div>
           <p className="mt-4 text-sm leading-relaxed text-white/75">
             Two artists, one studio. Explore our work or get in touch to talk through your tattoo idea.
@@ -110,7 +106,10 @@ export function SiteFooter() {
           <span aria-hidden="true" className="mx-2">·</span>
           Aurora, Ontario, Canada
         </p>
-        <AnalyticsConsent settings />
+        <div className="flex flex-wrap items-center justify-center gap-x-5">
+          <AnalyticsConsent settings />
+          <SeasonalToggle />
+        </div>
         <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-white/60">
           <a
             href="https://amaximumconstruction.com/"

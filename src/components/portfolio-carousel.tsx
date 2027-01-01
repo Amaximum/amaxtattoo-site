@@ -160,7 +160,7 @@ export function PortfolioCarousel({ items }: { items: typeof portfolio }) {
               <button
                 key={item.number}
                 type="button"
-                className="relative aspect-[4/5] rounded-lg border-2 border-violet-300/70 bg-black hover:border-white aria-[current=true]:outline-2 aria-[current=true]:outline-offset-2 aria-[current=true]:outline-violet-200"
+                className="portfolio-thumb relative aspect-[4/5] overflow-hidden rounded-lg border-2 border-violet-300/70 bg-black hover:border-white aria-[current=true]:outline-2 aria-[current=true]:outline-offset-2 aria-[current=true]:outline-violet-200"
                 aria-label={`Open photo ${item.number}: ${item.alt}`}
                 aria-haspopup="dialog"
                 aria-current={photo.number === item.number}
