@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { mainNav, siteConfig } from "@/content/site-content";
+import { StudioPhone } from "@/components/studio-phone";
+import { AnalyticsConsent } from "@/components/analytics-consent";
 
 export function SiteFooter() {
   return (
@@ -18,7 +20,7 @@ export function SiteFooter() {
           <div className="flex items-center gap-3">
             <Image
               src="/logotip.png"
-              alt={siteConfig.brand}
+              alt=""
               width={56}
               height={56}
               className="h-14 w-14 object-contain"
@@ -27,10 +29,10 @@ export function SiteFooter() {
               {siteConfig.brand}
             </span>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-white/30">
-            Professional tattoo services in Aurora, Ontario. Private studio sessions and mobile bookings by appointment only.
+          <p className="mt-4 text-sm leading-relaxed text-white/75">
+            Two artists, one studio. Explore our work or get in touch to talk through your tattoo idea.
           </p>
-          <p className="mt-3 text-xs text-white/20">
+          <p className="mt-3 text-sm text-white/70">
             {siteConfig.serviceArea}
           </p>
         </div>
@@ -40,12 +42,12 @@ export function SiteFooter() {
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-violet-400">
             Pages
           </p>
-          <ul className="space-y-3">
+          <ul>
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-sm text-white/40 transition hover:text-white"
+                  className="inline-flex min-h-11 min-w-11 items-center text-sm text-white/80 transition hover:text-white"
                 >
                   {item.label}
                 </Link>
@@ -59,29 +61,22 @@ export function SiteFooter() {
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-violet-400">
             Contact
           </p>
-          <ul className="space-y-3 text-sm">
+          <ul className="text-sm">
             <li>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="text-white/50 transition hover:text-white"
+                className="inline-flex min-h-11 items-center text-white/80 hover:text-white"
               >
                 {siteConfig.email}
               </a>
             </li>
-            <li>
-              <a
-                href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-                className="text-white/50 transition hover:text-white"
-              >
-                {siteConfig.phone}
-              </a>
-            </li>
+            <li className="my-2"><StudioPhone /></li>
             <li>
               <a
                 href={siteConfig.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="text-white/50 transition hover:text-white"
+                className="inline-flex min-h-11 items-center text-white/80 hover:text-white"
               >
                 Instagram
               </a>
@@ -91,33 +86,34 @@ export function SiteFooter() {
                 href={siteConfig.facebook}
                 target="_blank"
                 rel="noreferrer"
-                className="text-white/50 transition hover:text-white"
+                className="inline-flex min-h-11 items-center text-white/80 hover:text-white"
               >
                 Facebook
               </a>
             </li>
           </ul>
-          <a
+          <Link
             href="/#booking"
-            className="mt-7 inline-block rounded-lg bg-gradient-to-r from-violet-600 to-purple-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-violet-900/30 transition hover:from-violet-500 hover:to-purple-500"
+            className="primary-cta mt-5"
           >
-            Request Booking
-          </a>
+            Consultation form
+          </Link>
         </div>
       </div>
 
-      <div className="border-t border-white/[0.04] py-5 text-center text-xs text-white/20">
+      <div className="border-t border-white/[0.04] py-5 text-center text-xs text-white/65">
         <p>
-          © 2026 {siteConfig.brand}. All rights reserved.
+          © {new Date().getFullYear()} {siteConfig.brand}. All rights reserved.
           <span className="mx-2 text-white/10">·</span>
           Aurora, Ontario, Canada
         </p>
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] text-white/15">
+        <AnalyticsConsent settings />
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-white/60">
           <a
             href="https://amaximumconstruction.com/"
             target="_blank"
             rel="noreferrer"
-            className="transition hover:text-white/35"
+            className="py-2 transition hover:text-white"
           >
             amaximumconstruction.com
           </a>
@@ -126,7 +122,7 @@ export function SiteFooter() {
             href="https://besttorontodecks.com/"
             target="_blank"
             rel="noreferrer"
-            className="transition hover:text-white/35"
+            className="py-2 transition hover:text-white"
           >
             besttorontodecks.com
           </a>
@@ -135,7 +131,7 @@ export function SiteFooter() {
             href="https://npak.ca/"
             target="_blank"
             rel="noreferrer"
-            className="transition hover:text-white/35"
+            className="py-2 transition hover:text-white"
           >
             npak.ca
           </a>

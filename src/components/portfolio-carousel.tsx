@@ -1,126 +1,202 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import Image from "next/image";
+import { useContext, useEffect, useRef, useState, type PointerEvent } from "react";
+import { PhotoSelection } from "@/components/booking-form";
+import type { portfolio } from "@/content/portfolio";
+import { trackTattooEvent } from "@/lib/analytics";
 
-interface PortfolioItem {
-  title: string;
-  style: string;
-  detail: string;
-  gradient: string;
-  bgImage: string;
-}
+const pageSize = 12;
 
-interface PortfolioCarouselProps {
-  items: PortfolioItem[];
-}
-
-export function PortfolioCarousel({ items }: PortfolioCarouselProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
+export function PortfolioCarousel({ items }: { items: typeof portfolio }) {
+  const [index, setIndex] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const [page, setPage] = useState<number | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const figure = useRef<HTMLElement>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+  const selection = useContext(PhotoSelection);
+  const photo = items[index];
 
   useEffect(() => {
-    if (!autoPlay || items.length === 0) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        trackTattooEvent("portfolio_view");
+        observer.disconnect();
+      }
+    }, { threshold: 0.15 });
+    if (figure.current) observer.observe(figure.current);
+    return () => observer.disconnect();
+  }, []);
 
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % items.length);
-    }, 5000); // Change every 5 seconds
+  if (!selection) throw new Error("The portfolio requires a consultation page.");
 
-    return () => clearInterval(interval);
-  }, [autoPlay, items.length]);
+  function show(next: number) {
+    setIndex((next + items.length) % items.length);
+  }
 
-  const goToSlide = (index: number) => {
-    setCurrentIndex(index);
-    setAutoPlay(false);
-    setTimeout(() => setAutoPlay(true), 8000); // Resume auto-play after 8s
+  function openPhoto(next: number) {
+    show(next);
+    setExpanded(true);
+    dialog.current?.showModal();
+  }
+
+  const swipe = {
+    onPointerDown(event: PointerEvent<HTMLElement>) {
+      swiped.current = false;
+      start.current = event.isPrimary && event.pointerType !== "mouse"
+        ? { x: event.clientX, y: event.clientY }
+        : null;
+    },
+    onPointerCancel() {
+      start.current = null;
+    },
+    onPointerUp(event: PointerEvent<HTMLElement>) {
+      if (!start.current) return;
+      const dx = event.clientX - start.current.x;
+      const dy = event.clientY - start.current.y;
+      start.current = null;
+      if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.5)) {
+        swiped.current = true;
+        show(index + (dx < 0 ? 1 : -1));
+      }
+    },
   };
 
-  const nextSlide = () => {
-    goToSlide((currentIndex + 1) % items.length);
-  };
+  const controls = (
+    <div className="flex shrink-0 items-center justify-center gap-3">
+      <button type="button" onClick={() => show(index - 1)} aria-label="Previous work" className="gallery-control">←</button>
+      <span className="text-sm tabular-nums text-white/90">{index + 1} / {items.length}</span>
+      <button type="button" onClick={() => show(index + 1)} aria-label="Next work" className="gallery-control">→</button>
+    </div>
+  );
 
-  const prevSlide = () => {
-    goToSlide((currentIndex - 1 + items.length) % items.length);
-  };
-
-  if (items.length === 0) return null;
-
-  const currentItem = items[currentIndex];
+  const request = (
+    <a
+      href="#booking"
+      className="primary-cta"
+      onClick={() => {
+        selection.select(photo);
+        trackTattooEvent("photo_select");
+        dialog.current?.close();
+      }}
+    >
+      Request a Similar Tattoo
+    </a>
+  );
 
   return (
-    <div className="space-y-6">
-      {/* Main carousel */}
-      <div className="relative overflow-hidden rounded-3xl">
-        <article
-          className="group relative flex min-h-[500px] flex-col justify-end overflow-hidden rounded-3xl border border-white/[0.07] bg-gradient-to-br transition"
-          style={{
-            backgroundImage: `linear-gradient(to bottom, rgba(17,24,39,0.32), rgba(17,24,39,0.62)), url("${currentItem.bgImage}")`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
+    <div
+      className="space-y-5"
+      onKeyDown={(event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        show(index + (event.key === "ArrowLeft" ? -1 : 1));
+      }}
+    >
+      <figure ref={figure} className="glass overflow-hidden rounded-3xl">
+        <button
+          {...swipe}
+          type="button"
+          aria-label={`Open photo ${photo.number} full screen: ${photo.alt}`}
+          aria-haspopup="dialog"
+          onClick={(event) => {
+            if (!swiped.current || event.detail === 0) openPhoto(index);
           }}
+          className="photo-swipe relative block h-[clamp(18rem,62svh,40rem)] w-full bg-black focus-visible:outline-offset-[-4px]"
         >
-          {/* Mesh overlay */}
-          <div
-            className="pointer-events-none absolute inset-0 opacity-30"
-            style={{
-              backgroundImage: "radial-gradient(circle, rgba(167,139,250,0.15) 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
-            }}
+          <Image
+            key={photo.src}
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes="(max-width: 768px) 100vw, 820px"
+            draggable={false}
+            className="object-contain"
           />
-
-          {/* Content */}
-          <div className="relative border-t border-white/[0.08] bg-black/40 p-8 pt-12 backdrop-blur-sm transition group-hover:bg-black/50">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-violet-400">
-              {currentItem.style} &nbsp;·&nbsp; {currentItem.detail}
-            </p>
-            <h3 className="font-display mt-2 text-3xl font-bold text-white transition group-hover:text-violet-200">
-              {currentItem.title}
-            </h3>
+        </button>
+        <figcaption className="flex flex-col gap-4 border-t border-white/15 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div aria-live="polite" aria-atomic="true">
+            <p className="text-xs font-semibold uppercase tracking-widest text-violet-200">Photo {photo.number} · Open for full screen</p>
+            <p className="mt-1 text-lg font-medium text-white">{photo.alt}</p>
           </div>
-
-          {/* Navigation buttons */}
-          <button
-            onClick={prevSlide}
-            className="absolute left-4 top-1/2 z-10 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-lg backdrop-blur transition hover:border-white/40 hover:bg-white/20"
-            aria-label="Previous work"
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M13 4l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-          <button
-            onClick={nextSlide}
-            className="absolute right-4 top-1/2 z-10 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white shadow-lg backdrop-blur transition hover:border-white/40 hover:bg-white/20"
-            aria-label="Next work"
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M7 4l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-
-          {/* Indicator */}
-          <div className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 flex gap-2">
-            {items.map((_, index) => (
+          {controls}
+        </figcaption>
+      </figure>
+      <div className="flex flex-wrap items-center gap-3">
+        {request}
+        <p className="text-sm text-white/80">Photo {photo.number} will be included as inspiration for an original design.</p>
+      </div>
+      <details onToggle={(event) => {
+        setPage(event.currentTarget.open ? Math.floor(index / pageSize) : null);
+      }}>
+        <summary className="cursor-pointer py-3 font-medium text-violet-300 hover:text-white">
+          Browse all {items.length} photos in this gallery
+        </summary>
+        {page !== null && items.length > pageSize && (
+          <div role="group" aria-label="Photo ranges" className="mt-2 flex flex-wrap gap-2">
+            {Array.from({ length: Math.ceil(items.length / pageSize) }, (_, n) => (
               <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                className={`h-2 rounded-full transition ${
-                  index === currentIndex ? "w-8 bg-violet-400" : "w-2 bg-white/30 hover:bg-white/50"
-                }`}
-                aria-label={`Go to work ${index + 1}`}
-              />
+                key={n}
+                type="button"
+                className={page === n ? "primary-cta" : "secondary-cta"}
+                aria-pressed={page === n}
+                onClick={() => setPage(n)}
+              >
+                {n * pageSize + 1}–{Math.min(items.length, (n + 1) * pageSize)}
+              </button>
             ))}
           </div>
-        </article>
-      </div>
-
-      {/* Stats */}
-      <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] px-6 py-3 backdrop-blur">
-        <span className="text-sm text-white/50">
-          Viewing <span className="font-bold text-white">{currentIndex + 1}</span> of{" "}
-          <span className="font-bold text-white">{items.length}</span> works
-        </span>
-        <span className="text-xs text-white/30">Auto-rotating every 5s</span>
-      </div>
+        )}
+        {page === null ? (
+          <noscript>
+            <ul>{items.map((item) => <li key={item.number}><a href={item.src}>{item.alt}</a></li>)}</ul>
+          </noscript>
+        ) : (
+          <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+            {items.slice(page * pageSize, (page + 1) * pageSize).map((item, offset) => (
+              <button
+                key={item.number}
+                type="button"
+                className="relative aspect-[4/5] rounded-lg border-2 border-violet-300/70 bg-black hover:border-white aria-[current=true]:outline-2 aria-[current=true]:outline-offset-2 aria-[current=true]:outline-violet-200"
+                aria-label={`Open photo ${item.number}: ${item.alt}`}
+                aria-haspopup="dialog"
+                aria-current={photo.number === item.number}
+                onClick={() => openPhoto(page * pageSize + offset)}
+              >
+                <Image src={item.src} alt={item.alt} fill sizes="(max-width: 639px) 30vw, (max-width: 1023px) 23vw, 172px" fetchPriority="low" className="object-contain" />
+              </button>
+            ))}
+          </div>
+        )}
+      </details>
+      <dialog ref={dialog} className="photo-viewer" aria-label="Full-screen tattoo portfolio" onClose={() => setExpanded(false)}>
+        <div className="flex items-center justify-between gap-2">
+          <span aria-live="polite" className="text-sm font-semibold">Photo {photo.number}</span>
+          <button type="button" className="secondary-cta" onClick={() => dialog.current?.close()}>Close</button>
+        </div>
+        <div className="photo-swipe relative min-h-0" {...swipe}>
+          {expanded && (
+            <Image
+              key={photo.src}
+              src={photo.src}
+              alt={photo.alt}
+              quality={90}
+              sizes="(orientation: landscape) min(100vw, 115vh), 100vw"
+              fill
+              loading="eager"
+              draggable={false}
+              className="object-contain"
+            />
+          )}
+        </div>
+        <div className="flex flex-col items-center justify-center gap-3 text-center">
+          <p className="text-sm text-white/90">{photo.alt}</p>
+          {controls}
+          {request}
+        </div>
+      </dialog>
     </div>
   );
 }

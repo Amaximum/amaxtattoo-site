@@ -1,208 +1,202 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { createContext, useContext, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { siteConfig } from "@/content/site-content";
+import { StudioPhone } from "@/components/studio-phone";
+import type { portfolio } from "@/content/portfolio";
+import { acceptedBooking, analyticsAllowed, trackTattooEvent } from "@/lib/analytics";
+import { fieldLimits, serviceTypes, timeSlots, todayInToronto, validateBooking } from "@/lib/booking-validation";
 
-const TIME_SLOTS = [
-  "8:00 AM – 10:00 AM",
-  "10:00 AM – 12:00 PM",
-  "12:00 PM – 2:00 PM",
-  "2:00 PM – 4:00 PM",
-  "4:00 PM – 6:00 PM",
-  "6:00 PM – 8:00 PM",
-  "8:00 PM – 10:00 PM",
-];
+const inputClass = "mt-1 block min-h-12 w-full min-w-0 rounded-lg border border-violet-300/75 bg-[#171425] px-3 py-3 text-base font-normal text-white placeholder:text-white/75 focus:border-white";
 
-type AddressSuggestion = {
-  id: number;
-  label: string;
-};
+type Photo = (typeof portfolio)[number];
+export const PhotoSelection = createContext<{
+  photo: Photo | null;
+  select: (photo: Photo | null) => void;
+} | null>(null);
 
-function AddressAutocomplete({
-  name,
-  inputClass,
-}: {
-  name: string;
-  inputClass: string;
-}) {
-  const [query, setQuery] = useState("");
-  const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([]);
-  const [open, setOpen] = useState(false);
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const wrapperRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const handleChange = (value: string) => {
-    setQuery(value);
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    if (value.length < 2) {
-      setSuggestions([]);
-      setOpen(false);
-      return;
-    }
-    debounceRef.current = setTimeout(async () => {
-      try {
-        const res = await fetch(`/api/address?q=${encodeURIComponent(value)}`);
-        const data: AddressSuggestion[] = await res.json();
-        setSuggestions(data);
-        setOpen(data.length > 0);
-      } catch {
-        setSuggestions([]);
-      }
-    }, 350);
-  };
-
-  const handleSelect = (label: string) => {
-    setQuery(label);
-    setSuggestions([]);
-    setOpen(false);
-  };
-
+export function ConsultationPage({ children }: { children: ReactNode }) {
+  const [photo, select] = useState<Photo | null>(null);
   return (
-    <div ref={wrapperRef} className="relative">
-      <input
-        name={name}
-        value={query}
-        onChange={(e) => handleChange(e.target.value)}
-        onFocus={() => suggestions.length > 0 && setOpen(true)}
-        placeholder="Your address (GTA, Ontario)"
-        required
-        autoComplete="off"
-        className={inputClass}
-      />
-      {open && (
-        <ul className="absolute z-50 mt-1 w-full overflow-hidden rounded-lg border border-white/10 bg-[#110e22] shadow-xl">
-          {suggestions.map((s) => (
-            <li
-              key={s.id}
-              onMouseDown={() => handleSelect(s.label)}
-              className="cursor-pointer px-4 py-2.5 text-sm text-white/80 hover:bg-violet-600/20 hover:text-white"
-            >
-              {s.label}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <PhotoSelection.Provider value={{ photo, select }}>
+      <main id="main">{children}</main>
+    </PhotoSelection.Provider>
   );
 }
 
 export function BookingForm() {
+  const selection = useContext(PhotoSelection);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const started = useRef(false);
+  const submitting = useRef(false);
+  const requestId = useRef<string | null>(null);
   const router = useRouter();
 
-  const handleSubmit = async (event: { preventDefault(): void; currentTarget: HTMLFormElement }) => {
+  function reportError(message: string) {
+    setError(message);
+    trackTattooEvent("form_error");
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting.current) return;
+    const payload = Object.fromEntries(new FormData(event.currentTarget));
+    const result = validateBooking(payload, new Date(), selection?.photo ? [selection.photo] : []);
+    if (!result.ok) {
+      reportError(result.error);
+      return;
+    }
+    submitting.current = true;
     setLoading(true);
     setError("");
-
+    let accepted = false;
     try {
-      const formData = new FormData(event.currentTarget);
-      const payload = Object.fromEntries(formData.entries());
-
+      requestId.current ??= crypto.randomUUID();
+      const measure = analyticsAllowed();
       const response = await fetch("/api/booking", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": requestId.current,
+          ...(measure ? { "X-Check-Receipt": "1" } : {}),
+        },
         body: JSON.stringify(payload),
       });
-
-      const raw = await response.text().catch(() => "");
-      let data: { error?: string; message?: string } = {};
-      try {
-        data = raw ? (JSON.parse(raw) as { error?: string; message?: string }) : {};
-      } catch {
-        // non-JSON body, handled below
-      }
-
-      if (!response.ok) {
-        const fallback = raw?.trim() || response.statusText || "Please try again.";
-        setError(data.error ?? data.message ?? `Request failed (${response.status}). ${fallback}`);
+      const body: unknown = response.headers.get("content-type")?.includes("application/json")
+        ? await response.json()
+        : null;
+      if (!response.ok || !body || typeof body !== "object" || !("accepted" in body) || body.accepted !== true) {
+        reportError([400, 409].includes(response.status) && body && typeof body === "object" && "error" in body && typeof body.error === "string"
+          ? body.error
+          : "We couldn’t confirm delivery. Please contact the studio directly.");
         return;
       }
-
-      router.push("/thank-you");
-    } catch (err) {
-      console.error("Booking submit failed:", err);
-      setError("Network error. Please check server connection and try again.");
+      accepted = true;
+      // SMTP acceptance alone does not confirm receipt by the studio.
+      if (measure && "duplicate" in body && body.duplicate === false) {
+        acceptedBooking(requestId.current, "received" in body && body.received === true);
+      }
+      router.replace("/thank-you");
+    } catch (error) {
+      if (!(error instanceof TypeError || error instanceof SyntaxError)) throw error;
+      reportError("We couldn’t confirm delivery. Check your connection or contact the studio directly.");
     } finally {
-      setLoading(false);
+      if (!accepted) {
+        submitting.current = false;
+        setLoading(false);
+      }
     }
-  };
-
-  const inputClass =
-    "w-full rounded-lg border border-white/[0.08] bg-white/[0.04] px-4 py-3.5 text-white placeholder:text-white/30 focus:border-violet-500/60 focus:bg-white/[0.06] focus:outline-none transition";
+  }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-3">
-      <input name="name" placeholder="Full name" required className={inputClass} />
-      <input type="email" name="email" placeholder="Email" required className={inputClass} />
-      <input name="phone" placeholder="Phone number" required className={inputClass} />
-
-      <AddressAutocomplete name="city" inputClass={inputClass} />
-
-      <select
-        name="serviceType"
-        required
-        defaultValue=""
-        className={`${inputClass} appearance-none`}
-      >
-        <option value="" disabled className="bg-[#0d0b1a] text-white/40">
-          Select service type
-        </option>
-        <option value="new-tattoos" className="bg-[#0d0b1a]">New Tattoos</option>
-        <option value="cover-up-tattoos" className="bg-[#0d0b1a]">Cover-Up Tattoos</option>
-        <option value="colour-tattoos" className="bg-[#0d0b1a]">Colour Tattoos</option>
-      </select>
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        <input type="date" name="preferredDate" required className={inputClass} />
-        <select
-          name="preferredTime"
-          required
-          defaultValue=""
-          className={`${inputClass} appearance-none`}
-        >
-          <option value="" disabled className="bg-[#0d0b1a] text-white/40">
-            Select time slot
-          </option>
-          {TIME_SLOTS.map((slot) => (
-            <option key={slot} value={slot} className="bg-[#0d0b1a]">
-              {slot}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <label className={`flex cursor-pointer items-center gap-3 ${inputClass}`}>
-        <input type="checkbox" name="mobileRequested" value="yes" className="accent-violet-500" />
-        <span className="text-white/60">Mobile service requested</span>
+    <form
+      action="/api/booking"
+      method="post"
+      onSubmit={handleSubmit}
+      onInvalid={(event) => {
+        if (event.target === event.currentTarget.querySelector("input:invalid, select:invalid, textarea:invalid")) {
+          trackTattooEvent("form_error");
+        }
+      }}
+      onChange={() => {
+        if (!started.current) {
+          started.current = true;
+          trackTattooEvent("form_start");
+        }
+      }}
+      aria-label="Tattoo consultation request"
+      aria-busy={loading}
+      className="grid min-w-0 gap-4 text-sm font-medium text-white/90"
+    >
+      {selection?.photo && (
+        <div className="rounded-xl border border-violet-300/70 bg-violet-950/50 p-4" role="status">
+          <input type="hidden" name="photoNumber" value={selection.photo.number} />
+          <p className="font-bold text-white">Reference: Photo {selection.photo.number}</p>
+          <p className="mt-1">{selection.photo.alt}</p>
+          <p className="mt-2 text-white/80">For inspiration, not an exact copy. Tell us what you’d change.</p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-5">
+            <a href="#portfolio" className="inline-flex min-h-11 items-center underline">Change photo</a>
+            <button type="button" className="min-h-11 underline" disabled={loading} onClick={() => selection.select(null)}>
+              Remove photo
+            </button>
+          </div>
+        </div>
+      )}
+      <label>
+        Name
+        <input name="name" required autoComplete="name" maxLength={fieldLimits.name} className={inputClass} />
       </label>
-      <textarea
-        name="details"
-        placeholder="Tattoo idea, size, placement, additional notes"
-        required
-        rows={4}
-        className={`${inputClass} resize-none`}
-      />
+      <label>
+        Email
+        <input type="email" name="email" required autoComplete="email" maxLength={fieldLimits.email} className={inputClass} />
+      </label>
+      <label>
+        Phone (optional)
+        <input type="tel" name="phone" autoComplete="tel" maxLength={fieldLimits.phone} className={inputClass} />
+      </label>
+      <label>
+        Town or city
+        <input name="city" autoComplete="address-level2" placeholder="No street address needed" required maxLength={fieldLimits.city} className={inputClass} />
+      </label>
+      <label hidden>
+        Leave this field blank
+        <input name="website" autoComplete="off" tabIndex={-1} />
+      </label>
+      <label>
+        Project type
+        <select name="serviceType" required defaultValue="" className={`${inputClass} appearance-none pr-9`}>
+          <option value="" disabled>Choose the closest fit</option>
+          {serviceTypes.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+        </select>
+      </label>
+      <label>
+        Your tattoo idea
+        <textarea
+          name="details"
+          placeholder="Subject, approximate size and placement. What would you keep or change?"
+          required
+          maxLength={fieldLimits.details}
+          rows={4}
+          className={inputClass}
+        />
+      </label>
+      <fieldset className="min-w-0">
+        <legend className="text-white/80">Timing (optional, Toronto time)</legend>
+        <div className="mt-2 grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-3">
+          <label className="min-w-0">
+            Preferred date
+            <input type="date" name="preferredDate" onFocus={(e) => { e.currentTarget.min = todayInToronto(); }} className={inputClass} />
+          </label>
+          <label className="min-w-0">
+            Preferred time
+            <select name="preferredTime" defaultValue="" className={`${inputClass} appearance-none pr-8`}>
+              <option value="">Flexible</option>
+              {timeSlots.map((slot) => <option key={slot} value={slot}>{slot}</option>)}
+            </select>
+          </label>
+        </div>
+      </fieldset>
+      <p className="text-sm font-normal leading-relaxed text-white/75">
+        Your details are emailed to the studio to discuss your idea. Please leave out medical information.
+        This request does not reserve a time.
+      </p>
       <button
         type="submit"
         disabled={loading}
-        className="mt-1 w-full rounded-lg bg-gradient-to-r from-violet-600 to-purple-600 py-4 text-sm font-bold uppercase tracking-[0.1em] text-white shadow-lg shadow-violet-900/40 transition hover:from-violet-500 hover:to-purple-500 hover:shadow-violet-700/50 disabled:opacity-60"
+        className="primary-cta"
       >
-        {loading ? "Sending..." : "Request Booking"}
+        {loading ? "Sending request..." : "Request a consultation"}
       </button>
       {error && (
-        <p className="text-center text-sm text-red-400">{error}</p>
+        <div role="alert" className="rounded-xl border border-rose-300/40 p-4 text-rose-200">
+          <p>{error}</p>
+          <div className="mt-2 flex flex-wrap gap-x-4 text-white underline">
+            <StudioPhone />
+            <a className="py-3" href={`mailto:${siteConfig.email}`}>Email the studio</a>
+          </div>
+        </div>
       )}
     </form>
   );

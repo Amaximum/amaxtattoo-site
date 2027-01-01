@@ -1,8 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["imapflow"],
+  images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 90],
+  },
   async redirects() {
     return [
+      {
+        source: "/locations/stouffville",
+        destination: "/locations/whitchurch-stouffville",
+        permanent: true,
+      },
       {
         source: "/tattoo-removal",
         destination: "/faq",

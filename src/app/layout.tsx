@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { getImageProps } from "next/image";
 import { Geist } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { AnalyticsConsent } from "@/components/analytics-consent";
 import { siteConfig } from "@/content/site-content";
 import { generateOrganizationSchema } from "@/lib/schema";
 
@@ -17,48 +19,23 @@ const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "700", "900"],
+  weight: "700",
   style: ["normal", "italic"],
 });
 
+export const viewport: Viewport = { viewportFit: "cover" };
+
+function studioIcon(width: number) {
+  return getImageProps({ src: "/logotip.png", width, height: width * 0.75, alt: siteConfig.brand }).props.src;
+}
+
 export const metadata: Metadata = {
-  title: {
-    default: siteConfig.title,
-    template: `%s | ${siteConfig.brand}`,
-  },
+  metadataBase: new URL(siteConfig.domain),
+  title: siteConfig.brand,
   description: siteConfig.description,
   icons: {
-    icon: "/logotip.png",
-    apple: "/logotip.png",
-  },
-  keywords: [
-    "tattoo aurora",
-    "tattoo studio aurora ontario",
-    "tattoo artist aurora",
-    "custom tattoos aurora",
-    "cover up tattoos aurora",
-    "colour tattoos aurora",
-    "tattoo services ontario",
-    "mobile tattoo",
-    "mobile tattoo aurora",
-    "mobile tattoo ontario",
-    "aurora tattoo artist",
-    "by appointment tattoo",
-    "custom tattoo aurora",
-    "no walk in tattoo studio",
-  ],
-  openGraph: {
-    type: "website",
-    locale: "en_CA",
-    url: siteConfig.domain,
-    title: siteConfig.title,
-    description: siteConfig.description,
-    siteName: siteConfig.brand,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
+    icon: studioIcon(48),
+    apple: studioIcon(128),
   },
   robots: {
     index: true,
@@ -71,10 +48,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const orgSchema = generateOrganizationSchema(siteConfig.domain, siteConfig.brand);
+  const orgSchema = generateOrganizationSchema(siteConfig.domain, siteConfig.brand, siteConfig.telephone);
 
   return (
-    <html lang="en">
+    <html lang="en-CA" data-scroll-behavior="smooth">
       <head>
         <script
           type="application/ld+json"
@@ -82,7 +59,11 @@ export default function RootLayout({
         />
       </head>
       <body className={`${geistSans.variable} ${playfair.variable} text-zinc-50 antialiased`}>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-violet-800 focus:p-4">
+          Skip to content
+        </a>
         <SiteHeader />
+        <AnalyticsConsent />
         {children}
         <SiteFooter />
       </body>

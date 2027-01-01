@@ -1,22 +1,18 @@
 import { BookingForm } from "@/components/booking-form";
+import { StudioPhone } from "@/components/studio-phone";
 import { siteConfig } from "@/content/site-content";
-import type { Metadata } from "next";
+import { getPageMetadata } from "@/lib/location-metadata";
 
-export const metadata: Metadata = {
-  title: "Contact & Booking",
-  description: "Request your tattoo session with AMAX Tattoo. Submit your project details for availability and quote.",
-  keywords: [
-    "book tattoo aurora",
-    "tattoo consultation aurora",
-    "tattoo appointment booking",
-    "mobile tattoo request",
-    "custom tattoo quote",
-  ],
-};
+export const metadata = getPageMetadata(
+  "/contact",
+  "Contact & Tattoo Consultation Requests",
+  "Contact AMAX Tattoo in Aurora, Ontario. Share your tattoo idea, ask for a quote and confirm studio hours and availability before travelling.",
+);
 
 export default function ContactPage() {
   return (
     <main
+      id="main"
       className="min-h-screen"
       style={{
         background:
@@ -25,12 +21,12 @@ export default function ContactPage() {
     >
       <div className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
 
-        <header className="mb-16">
+        <header className="mb-8">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">
             {siteConfig.brand}
           </p>
-          <h1 className="font-display mt-3 text-6xl font-bold text-white sm:text-7xl">
-            Contact
+          <h1 className="font-display mt-3 text-4xl font-bold text-white sm:text-6xl">
+            Contact the studio
           </h1>
           <div className="mt-5 h-px w-full bg-gradient-to-r from-violet-500/40 via-purple-500/20 to-transparent" />
         </header>
@@ -39,29 +35,28 @@ export default function ContactPage() {
 
           {/* Contact info */}
           <section className="glass rounded-2xl p-7">
-            <p className="leading-relaxed text-white/70">{siteConfig.bookingNote}</p>
+            <p className="leading-relaxed text-white/80">{siteConfig.bookingNote}</p>
+            <a href="#booking" className="primary-cta mt-4">
+              Go to the consultation form
+            </a>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-violet-400">Email</p>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="mt-1 block text-white/80 transition hover:text-white"
+                  className="mt-1 inline-flex min-h-11 items-center text-violet-200 underline hover:text-white"
                 >
                   {siteConfig.email}
                 </a>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-violet-400">Phone</p>
-                <a
-                  href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-                  className="mt-1 block text-white/80 transition hover:text-white"
-                >
-                  {siteConfig.phone}
-                </a>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-violet-300">Phone</p>
+                <StudioPhone />
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-violet-400">Service Area</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-violet-400">Studio location</p>
                 <p className="mt-1 text-white/65">{siteConfig.serviceArea}</p>
+                <p className="mt-2 text-white/80">Please confirm studio hours and the address before your visit.</p>
               </div>
             </div>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -99,9 +94,9 @@ export default function ContactPage() {
           </section>
 
           {/* Booking form */}
-          <section className="glass rounded-2xl p-7">
+          <section id="booking" tabIndex={-1} className="glass rounded-2xl p-5 sm:p-7">
             <h2 className="font-display mb-6 text-2xl font-bold text-white">
-              Request Your Session
+              Tell us about your tattoo
             </h2>
             <BookingForm />
           </section>

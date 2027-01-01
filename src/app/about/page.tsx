@@ -1,21 +1,17 @@
+import Link from "next/link";
 import { siteConfig } from "@/content/site-content";
-import type { Metadata } from "next";
+import { getPageMetadata } from "@/lib/location-metadata";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description: `Learn more about ${siteConfig.brand} - professional tattoo services in Aurora, Ontario.`,
-  keywords: [
-    "about amax tattoo",
-    "tattoo artist aurora ontario",
-    "appointment only tattoo studio",
-    "mobile tattoo services aurora",
-    "custom tattoo consultation",
-  ],
-};
+export const metadata = getPageMetadata(
+  "/about",
+  "Our Two Tattoo Artists in Aurora",
+  "Get to know AMAX Tattoo through our portfolio. See how to choose between our two Aurora artists, discuss a custom design and ask for an estimate.",
+);
 
 export default function AboutPage() {
   return (
     <main
+      id="main"
       className="min-h-screen"
       style={{
         background:
@@ -28,89 +24,88 @@ export default function AboutPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">
             {siteConfig.brand}
           </p>
-          <h1 className="font-display mt-3 text-6xl font-bold text-white sm:text-7xl">
-            About
+          <h1 className="font-display mt-3 text-4xl font-bold text-white sm:text-6xl">
+            Two tattoo artists in <span className="gradient-text italic">Aurora</span>
           </h1>
+          <Link href="/contact#booking" className="mt-4 inline-flex min-h-11 items-center font-semibold text-violet-300 underline underline-offset-4">
+            Ask about an artist’s availability
+          </Link>
           <div className="mt-5 h-px w-full bg-gradient-to-r from-violet-500/40 via-purple-500/20 to-transparent" />
         </header>
 
         <div className="space-y-8">
 
           <section className="glass rounded-2xl p-8">
-            <p className="leading-relaxed text-white/60">
-              AMAX Tattoo provides custom tattoo services focused on clean technique, clear
-              communication, and professional aftercare. We specialize in floral tattoos and fine
-              line tattoos, with years of professional experience and a strong reputation for client
-              satisfaction. We work strictly by appointment to guarantee dedicated time for every
-              client. Many clients have found a clean, professional, and talented tattoo studio in
-              AMAX Tattoo. In addition to professional aftercare, we also offer laser tattoo removal
-              services, emphasizing the precision and cleanliness of our treatments.
+            <p className="leading-relaxed text-white/80">
+              {siteConfig.about}
             </p>
-            <p className="mt-4 leading-relaxed text-white/50">
-              Follow us on{" "}
+            <p className="mt-4 leading-relaxed text-white/80">
+              Browse the <Link href="/#portfolio" className="text-violet-300 underline">studio portfolio</Link>{" "}
+              or find AMAX Tattoo on{" "}
               <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition">Instagram</a>
               {" "}and{" "}
               <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition">Facebook</a>
-              {" "}where we regularly share posts showcasing our latest work and upcoming promotions.
+              .
             </p>
           </section>
 
-          {/* Pricing highlight */}
           <section className="rounded-2xl border border-violet-500/20 bg-violet-500/5 p-8">
             <h2 className="font-display mb-4 text-2xl font-bold text-white">
-              Affordable Pricing
+              Choosing an artist
             </h2>
-            <p className="leading-relaxed text-white/60">
-              At AMAX Tattoo, we believe quality custom work should be accessible. Our rates start
-              at <span className="text-violet-300 font-semibold">$150</span> — noticeably more
-              affordable than most tattoo studios in the area, without any compromise on technique,
-              hygiene, or artistic quality. You get professional results at a price that makes sense.
+            <p className="leading-relaxed text-white/80">
+              For a floral piece, look at the edges of a petal and the spaces between leaves.
+              For a portrait, compare{" "}
+              <Link href="/locations/vaughan" className="text-violet-300 underline">black and grey shading</Link>{" "}
+              where the light changes across the face. Tell us which
+              photo caught your eye and ask to see comparable work by that artist.
+              If you have a preference, mention it in your request.
+            </p>
+            <p className="mt-4 leading-relaxed text-white/80">
+              For a scene based on a memory, see how a{" "}
+              <Link href="/locations/east-gwillimbury" className="text-violet-300 underline">landscape design</Link>{" "}
+              can keep one personal detail in focus.
             </p>
           </section>
 
           <section className="glass rounded-2xl p-8">
             <h2 className="font-display mb-4 text-2xl font-bold text-white">
-              Appointment-Only Model
+              Pricing and appointments
             </h2>
-            <p className="leading-relaxed text-white/50">
-              We operate strictly by appointment to give every client the attention and time their
-              project deserves. During your consultation, we work closely with you to ensure the
-              tattoo design is the right fit for your vision and chosen placement, carefully adjusting
-              and aligning every element to match your expectations. No walk-ins means no rushed
-              sessions, no overlapping schedules, and complete focus on your experience.
+            <p className="leading-relaxed text-white/80">
+              One small piece with intricate shading can involve more work than a larger outline.
+              Share your design, placement and rough dimensions to ask for a quote in Canadian
+              dollars. A consultation request starts a conversation; the studio confirms the time separately.
             </p>
           </section>
 
           <section className="glass rounded-2xl p-8">
             <h2 className="font-display mb-4 text-2xl font-bold text-white">
-              Mobile Tattoo Service
+              Travelling to Aurora
             </h2>
-            <p className="leading-relaxed text-white/50">{siteConfig.mobileService}</p>
-            <p className="mt-4 leading-relaxed text-white/40">
-              Mobile sessions are evaluated case-by-case based on project type, environment
-              suitability, and distance. Let us know in your booking request if you&apos;d prefer a
-              mobile appointment. Feel free to bring your design ideas or inspiration to help us
-              bring your vision to life.
+            <p className="leading-relaxed text-white/80">
+              Ask whether your first visit will be a design discussion or a tattoo session.
+              Check <Link href="/locations/aurora" className="text-violet-300 underline">what to bring to your consultation</Link>{" "}
+              and confirm the time and address before travelling.
             </p>
           </section>
 
           <section className="glass rounded-2xl p-8">
             <h2 className="font-display mb-6 text-2xl font-bold text-white">
-              Our Approach
+              What to ask before a session
             </h2>
             <ul className="space-y-4">
               {[
-                "Clean technique and professional equipment standards",
-                "Clear communication during consultation and session",
-                "Detailed aftercare guidance for optimal healing",
-                "Custom design collaboration when requested",
-                "Respect for your time and comfort throughout the process",
+                "What size will keep the details easy to read?",
+                "Can I see a healed example with similar lines or shading?",
+                "How is the workspace prepared and which supplies are single-use?",
+                "What aftercare instructions should I follow, and who can I contact afterwards?",
               ].map((item, i) => (
                 <li key={item} className="flex items-start gap-4">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-xs font-bold text-violet-400">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-sm leading-relaxed text-white/50">{item}</span>
+                  <span className="leading-relaxed text-white/80">{item}</span>
                 </li>
               ))}
             </ul>
@@ -118,20 +113,18 @@ export default function AboutPage() {
 
           <section className="glass rounded-2xl p-8">
             <h2 className="font-display mb-4 text-2xl font-bold text-white">
-              Service Area
+              Nearby communities
             </h2>
-            <p className="leading-relaxed text-white/50">
-              Based in Aurora, Ontario, we serve clients across nearby cities within approximately
-              25 km including Newmarket, Richmond Hill, Vaughan, Markham, Stouffville, and more.
-              Special events and promotions are often scheduled in March and April — we encourage
-              clients to book their appointments during these months.
+            <p className="leading-relaxed text-white/80">
+              Our guides pair portfolio examples with practical questions for clients coming
+              from Newmarket, Richmond Hill and other nearby communities.
             </p>
-            <a
+            <Link
               href="/locations"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-violet-400 transition hover:text-violet-300"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold uppercase tracking-wider text-violet-300 transition hover:text-white"
             >
-              View All Locations →
-            </a>
+              Explore area guides →
+            </Link>
           </section>
 
         </div>

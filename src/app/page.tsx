@@ -1,260 +1,108 @@
-import { BookingForm } from "@/components/booking-form";
+import Image from "next/image";
+import Link from "next/link";
+import { BookingForm, ConsultationPage } from "@/components/booking-form";
 import { CoverageMap } from "@/components/coverage-map";
+import { StudioHighlights } from "@/components/location-landing-page";
 import { PortfolioCarousel } from "@/components/portfolio-carousel";
+import { StudioPhone } from "@/components/studio-phone";
+import { portfolio, portfolioPhoto } from "@/content/portfolio";
 import { faqItems, serviceLocations, siteConfig } from "@/content/site-content";
-import type { Metadata } from "next";
+import { getPageMetadata } from "@/lib/location-metadata";
 
-export const metadata: Metadata = {
-  title: siteConfig.title,
-  description: siteConfig.description,
-};
+export const metadata = getPageMetadata("/", siteConfig.title, siteConfig.description);
 
-const stats = [
-  { value: "500+", label: "Sessions Completed" },
-  { value: "12", label: "Cities Covered" },
-  { value: "25 km", label: "Mobile Radius" },
-  { value: "100%", label: "By Appointment" },
-];
-
-const services = [
+const projects = [
   {
-    num: "01",
-    label: "New Tattoos",
-    desc: "Custom artwork developed with you, executed with precision. From minimalist line work to full sleeves.",
-    icon: "◈",
-    bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.40 AM.jpeg",
+    label: "New tattoos",
+    desc: "Start with a subject, a placement and a rough size. A few words about the lines or shading you like can help an artist understand your idea.",
+    link: "Plan a custom design",
+    href: "/faq#consultation",
+    photo: 1,
   },
   {
-    num: "02",
-    label: "Cover-Up Tattoos",
-    desc: "Transform old or unwanted tattoos into fresh custom designs. Expert consultation and skilled execution.",
-    icon: "◇",
-    bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.41 AM.jpeg",
+    label: "Cover-up tattoos",
+    desc: "Tell us what you want to change and what you’d like to keep. The size, shape and darkness of the existing ink affect your options.",
+    link: "What to ask about a cover-up",
+    href: "/faq#cover-ups",
+    photo: 2,
   },
   {
-    num: "03",
-    label: "Colour Tattoos",
-    desc: "Vibrant colour work from bold traditional styles to photorealistic colour portraits and custom designs.",
-    icon: "◎",
-    bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.42 AM (1).jpeg",
-  },
-];
-
-const allPortfolioWorks = [
-  { title: "Dragon Series", style: "Oriental Design", detail: "Leg sleeve · 5 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.42 AM (2).jpeg" },
-  { title: "Floral Watercolor", style: "Artistic Blend", detail: "Shoulder · 2 sessions", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.42 AM (3).jpeg" },
-  { title: "Geometric Mandala", style: "Symmetry Art", detail: "Back piece · 3 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.42 AM.jpeg" },
-  { title: "Portrait Master", style: "Black & Grey", detail: "Chest · 6 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.43 AM (1).jpeg" },
-  { title: "Minimalist Script", style: "Fine Typography", detail: "Wrist · 1 session", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.43 AM.jpeg" },
-  { title: "Ocean Waves", style: "Colour Work", detail: "Full leg · 4 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.44 AM.jpeg" },
-  { title: "Japanese Oni", style: "Traditional Style", detail: "Arm sleeve · 5 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.45 AM (1).jpeg" },
-  { title: "Abstract Composition", style: "Modern Art", detail: "Forearm · 2 sessions", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.45 AM.jpeg" },
-  { title: "Rose & Thorn", style: "Classic Design", detail: "Arm · 2 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.46 AM (1).jpeg" },
-  { title: "Celestial Map", style: "Blackwork", detail: "Back piece · 4 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.46 AM (2).jpeg" },
-  { title: "Botanical Series", style: "Nature Inspired", detail: "Leg plate · 3 sessions", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.46 AM.jpeg" },
-  { title: "Sacred Geometry", style: "Spiritual Design", detail: "Chest · 3 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.47 AM.jpeg" },
-  { title: "Phoenix Rising", style: "Colour Realism", detail: "Full back · 8 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.48 AM (1).jpeg" },
-  { title: "Tribal Fusion", style: "Modern Traditional", detail: "Arm band · 2 sessions", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.48 AM.jpeg" },
-  { title: "Landscape Vista", style: "Scenic Work", detail: "Leg sleeve · 4 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.49 AM (1).jpeg" },
-  { title: "Sacred Symbols", style: "Cultural Design", detail: "Forearm · 2 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.49 AM.jpeg" },
-  { title: "Mirror Symmetry", style: "Geometric Art", detail: "Chest-back · 5 sessions", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.50 AM (1).jpeg" },
-  { title: "Ink Splash", style: "Brush Stroke", detail: "Thigh · 3 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.50 AM (2).jpeg" },
-  { title: "Stars & Cosmos", style: "Space Inspired", detail: "Full arm · 4 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.50 AM.jpeg" },
-  { title: "Lettering Art", style: "Custom Script", detail: "Ribs · 2 sessions", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.51 AM (1).jpeg" },
-  { title: "Wildlife Portrait", style: "Realism", detail: "Leg piece · 6 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.51 AM.jpeg" },
-  { title: "Mosaic Pattern", style: "Tessellation", detail: "Back piece · 3 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.52 AM (1).jpeg" },
-  { title: "Dream Catcher", style: "Spiritual Art", detail: "Shoulder · 2 sessions", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.52 AM.jpeg" },
-  { title: "Linework Sleeve", style: "Precision Ink", detail: "Full arm · 4 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.53 AM (1).jpeg" },
-  { title: "Color Explosion", style: "Vibrant Design", detail: "Thigh · 3 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.53 AM.jpeg" },
-  { title: "Hidden Message", style: "Secret Ink", detail: "Arm band · 1 session", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.54 AM (1).jpeg" },
-  { title: "Nature Fusion", style: "Organic Design", detail: "Full back · 5 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.52.54 AM.jpeg" },
-  { title: "Cosmic Journey", style: "Space Theme", detail: "Leg sleeve · 4 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.10 AM.jpeg" },
-  { title: "Mythology Scene", style: "Narrative Art", detail: "Chest piece · 6 sessions", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.19 AM (1).jpeg" },
-  { title: "Watercolor Blend", style: "Artistic Style", detail: "Arm · 3 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.19 AM.jpeg" },
-  { title: "Symmetry Design", style: "Perfect Balance", detail: "Back piece · 3 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.21 AM.jpeg" },
-  { title: "Cultural Art", style: "Heritage Design", detail: "Full sleeve · 5 sessions", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.23 AM (1).jpeg" },
-  { title: "Abstract Lines", style: "Modern Ink", detail: "Forearm · 2 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.23 AM (2).jpeg" },
-  { title: "Sacred Script", style: "Spiritual Words", detail: "Arm · 1 session", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.23 AM (3).jpeg" },
-  { title: "Nature Harmony", style: "Organic Flow", detail: "Leg piece · 4 sessions", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.23 AM (4).jpeg" },
-  { title: "Dragon's Path", style: "Flowing Design", detail: "Full back · 7 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.23 AM (5).jpeg" },
-  { title: "Ink Evolution", style: "Progress Art", detail: "Arm sleeve · 4 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.23 AM.jpeg" },
-  { title: "Portal Design", style: "Cosmic Gateway", detail: "Chest · 3 sessions", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.24 AM (1).jpeg" },
-  { title: "Flowing Energy", style: "Movement Art", detail: "Full leg · 5 sessions", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.24 AM (2).jpeg" },
-  { title: "Ancient Wisdom", style: "Classic Lines", detail: "Shoulder · 2 sessions", gradient: "from-violet-900/40 to-purple-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.24 AM (3).jpeg" },
-  { title: "Modern Blend", style: "Contemporary", detail: "Arm · 3 sessions", gradient: "from-indigo-900/40 to-violet-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.24 AM (4).jpeg" },
-  { title: "Final Masterpiece", style: "Portfolio Closer", detail: "Custom design · Premium work", gradient: "from-purple-900/40 to-fuchsia-900/20", bgImage: "/Pic/WhatsApp Image 2023-01-14 at 5.57.24 AM.jpeg" },
-];
-
-const featuredPortfolioWorks = allPortfolioWorks.slice(0, 5);
-const hiddenPortfolioWorks = allPortfolioWorks.slice(5);
-
-const testimonials = [
-  {
-    name: "Sarah M.",
-    location: "Newmarket",
-    text: "Incredible attention to detail. My sleeve came out exactly as I envisioned. Professional from consultation to aftercare — nothing felt rushed.",
-  },
-  {
-    name: "Jason T.",
-    location: "Richmond Hill",
-    text: "The mobile service was seamless. They arrived fully set up, completely professional. Best tattoo experience I've had — and I've had many.",
-  },
-  {
-    name: "Priya K.",
-    location: "Aurora",
-    text: "First tattoo, and I couldn't have asked for a better experience. Everything was explained clearly, the environment was calm, and the result exceeded my expectations.",
+    label: "Colour tattoos",
+    desc: "A single accent and a full palette give a design very different moods. Compare the photos below and tell us which colours catch your eye.",
+    link: "Compare examples",
+    href: "#portfolio",
+    photo: 3,
   },
 ];
 
 export default function Home() {
   return (
-    <main className="w-full">
-
-      {/* ===================== HERO ===================== */}
-      <section
-        className="hero-mesh relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-28 text-center"
-        style={{
-          backgroundImage:
-            'linear-gradient(to bottom, rgba(3,2,10,0.55), rgba(3,2,10,0.78)), url("/Pic/WhatsApp Image 2023-01-14 at 5.57.24 AM.jpeg")',
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-
-        {/* Animated glow orbs */}
-        <div
-          className="glow-pulse pointer-events-none absolute left-1/4 top-1/4 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(124,58,237,0.18) 0%, transparent 70%)" }}
-        />
-        <div
-          className="glow-pulse pointer-events-none absolute right-1/4 bottom-1/3 h-72 w-72"
-          style={{
-            background: "radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%)",
-            animationDelay: "1.5s",
-          }}
-        />
-
-        {/* Top gradient line */}
-        <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500/60 to-transparent hero-line" />
-
-        <div className="relative z-10 mx-auto max-w-3xl">
-          <div className="hero-animate inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/10 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-violet-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
-            Aurora, Ontario · By Appointment Only
-          </div>
-
-          <div className="hero-animate-2 mt-9 flex items-center justify-center gap-4">
-            <span className="h-px w-16 bg-gradient-to-r from-transparent to-violet-400/60" />
-            <span className="text-lg text-violet-300">✦</span>
-            <span className="h-px w-16 bg-gradient-to-l from-transparent to-violet-400/60" />
-          </div>
-
-          <p className="hero-animate-2 mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl">
-            Custom tattoo artistry in Aurora and the surrounding area.
-            Private studio sessions and selected mobile bookings — crafted for you, not the crowd.
-          </p>
-
-          <div className="hero-animate-3 mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href="#booking"
-              className="rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 px-8 py-4 text-sm font-bold uppercase tracking-[0.1em] text-white shadow-xl shadow-violet-900/40 transition hover:from-violet-500 hover:to-purple-500 hover:shadow-violet-700/50"
-            >
-              Request Booking
-            </a>
-            <a
-              href="/about"
-              className="rounded-xl border border-white/20 bg-black/25 px-8 py-4 text-sm font-semibold uppercase tracking-[0.1em] text-white/90 backdrop-blur transition hover:bg-black/35"
-            >
-              Our Story
-            </a>
-          </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="scroll-pulse absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5">
-          <span className="text-[10px] uppercase tracking-[0.25em] text-white/55">Scroll</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-violet-400">
-            <path d="M8 3v10M3 9l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.05] to-transparent" />
-      </section>
-
-      <div className="section-divider" />
-
-      {/* ===================== STATS STRIP ===================== */}
-      <section className="sec-mid border-y border-white/[0.05]">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-2 md:grid-cols-4">
-          {stats.map((stat, i) => (
-            <div
-              key={stat.label}
-              className={`scroll-fade-in flex flex-col items-center justify-center py-9 text-center ${
-                i < stats.length - 1 ? "border-r border-white/[0.05]" : ""
-              }`}
-            >
-              <span className="font-display bg-gradient-to-r from-violet-400 to-purple-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
-                {stat.value}
-              </span>
-              <span className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">
-                {stat.label}
-              </span>
+    <ConsultationPage>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ImageGallery",
+        "@id": `${siteConfig.domain}/#portfolio`,
+        name: "AMAX Tattoo portfolio",
+        about: { "@id": `${siteConfig.domain}/#studio` },
+        hasPart: portfolio.map((photo) => ({
+          "@type": "ImageObject",
+          contentUrl: new URL(photo.src, siteConfig.domain).href,
+          caption: photo.alt,
+        })),
+      }) }} />
+      <section className="hero-mesh">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 text-center sm:px-6 sm:py-16 md:grid-cols-[1.25fr_1fr] md:text-left lg:gap-14 lg:px-8 lg:py-20">
+          <div>
+            <p className="eyebrow">AMAX Tattoo · Two artists</p>
+            <h1 className="font-display mt-4 text-4xl leading-tight font-bold text-white sm:text-5xl lg:text-7xl">
+              Tattoo studio in{" "}
+              <span className="gradient-text block italic">Aurora, Ontario</span>
+            </h1>
+            <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-white/90 md:mx-0">
+              Start with a piece you like. Explore our two artists’ work, then tell us how you’d
+              make the design your own.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+              <a href="#portfolio" className="primary-cta">View portfolio</a>
+              <a href="#booking" className="secondary-cta">Request a consultation</a>
             </div>
-          ))}
+          </div>
+          <Image
+            src={portfolioPhoto(45).src}
+            alt={portfolioPhoto(45).alt}
+            width={2048}
+            height={2048}
+            preload
+            fetchPriority="high"
+            decoding="sync"
+            sizes="(min-width: 1152px) 460px, (min-width: 768px) 41vw, (min-width: 480px) 440px, 92vw"
+            className="mx-auto h-auto w-full max-w-[440px] rounded-3xl shadow-2xl shadow-black/40 md:max-w-none"
+          />
         </div>
       </section>
 
-      <div className="section-divider" />
+      <StudioHighlights />
 
-      {/* ===================== SERVICES ===================== */}
-      <section className="sec-dark mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="scroll-fade-up mb-14">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-violet-400">
-            What We Do
-          </p>
-          <h2 className="font-display mt-3 text-5xl font-bold text-white sm:text-6xl">
-            Our <span className="gradient-text italic">Services</span>
-          </h2>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-3">
-          {services.map((service) => (
-            <article
-              key={service.num}
-              className="scroll-fade-up group relative overflow-hidden rounded-2xl p-7"
-              style={{
-                backgroundImage: `linear-gradient(to bottom, rgba(17,24,39,0.35), rgba(17,24,39,0.65)), url("${service.bgImage}")`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
-            >
-              {/* Glass overlay on hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-violet-600/10 to-purple-600/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-              
-              <div className="relative z-10">
-                <div className="flex items-start justify-between">
-                  <span className="text-2xl text-violet-400 transition group-hover:text-violet-300">
-                    {service.icon}
-                  </span>
-                  <span className="font-display select-none text-5xl font-black leading-none text-white/20 transition group-hover:text-white/30">
-                    {service.num}
-                  </span>
-                </div>
-                <h3 className="font-display mt-5 text-xl font-bold text-white transition group-hover:text-violet-200">
-                  {service.label}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/60">
-                  {service.desc}
-                </p>
-                <a
-                  href="#booking"
-                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-violet-400 transition hover:text-violet-300"
-                >
-                  Book Session
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                    <path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
+      <section id="services" className="sec-dark mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <p className="eyebrow">Your project</p>
+        <h2 className="section-title">Tattoo services in <span className="gradient-text italic">Aurora</span></h2>
+        <p className="mt-4 max-w-2xl leading-relaxed text-white/80">
+          When comparing tattoo shops in Aurora, look for work close to the size and placement
+          you have in mind. Not sure which tattoo service to ask about? Start with the part of
+          your idea that matters most.
+        </p>
+        <div className="mt-9 grid gap-5 md:grid-cols-3">
+          {projects.map((project, index) => (
+            <article key={project.label} className="group relative flex flex-col overflow-hidden rounded-2xl p-6 sm:p-7">
+              <Image src={portfolioPhoto(project.photo).src} alt="" fill fetchPriority="low" sizes="(max-width: 767px) 92vw, 350px" className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#08061a]/80 to-[#03020a]/95" />
+              <div className="relative flex h-full flex-col">
+                <span aria-hidden="true" className="font-display text-4xl font-bold text-violet-200">0{index + 1}</span>
+                <h3 className="font-display mt-5 text-2xl font-bold text-white">{project.label}</h3>
+                <p className="mt-3 mb-6 leading-relaxed text-white/90">{project.desc}</p>
+                <Link href={project.href} className="mt-auto inline-flex min-h-11 items-center text-sm font-semibold text-violet-200 underline underline-offset-4 hover:text-white">
+                  {project.link}
+                </Link>
               </div>
             </article>
           ))}
@@ -262,219 +110,102 @@ export default function Home() {
       </section>
 
       <div className="section-divider" />
-
-      {/* ===================== PORTFOLIO ===================== */}
-      <section className="sec-mid py-24">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="scroll-fade-up mb-14 flex items-end justify-between">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-violet-400">
-                Select Work
-              </p>
-              <h2 className="font-display mt-2 text-5xl font-bold text-white sm:text-6xl">
-                Portfolio
-              </h2>
-            </div>
-            <p className="hidden text-xs text-white/45 sm:block">
-              Curated works · auto-rotating display
+      <section id="portfolio" className="sec-mid py-16 lg:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-9">
+            <p className="eyebrow">Explore our work</p>
+            <h2 className="section-title">Tattoo portfolio</h2>
+            <p className="mt-4 max-w-2xl leading-relaxed text-white/75">
+              Look closely at the spacing in a floral outline, the contrast in a portrait or the way
+              a design follows the shoulder. Open a photo for a closer look or select it as a
+              reference for a new design.
             </p>
           </div>
-
-          <PortfolioCarousel items={allPortfolioWorks} />
+          <PortfolioCarousel items={portfolio} />
         </div>
       </section>
 
       <div className="section-divider" />
+      <section id="about" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-24">
+        <div>
+          <p className="eyebrow">About AMAX</p>
+          <h2 className="section-title">Choosing your <span className="gradient-text italic">artist</span></h2>
+          <p className="mt-6 leading-relaxed text-white/80">{siteConfig.about}</p>
+          <Link href="/about" className="mt-5 inline-flex min-h-11 items-center font-semibold text-violet-300 hover:text-white">
+            More about the studio →
+          </Link>
+        </div>
+        <div className="glass rounded-2xl p-6 sm:p-8">
+          <h3 className="font-display text-2xl font-bold text-white">Questions worth asking</h3>
+          <ul className="mt-5 list-disc space-y-4 pl-5 leading-relaxed text-white/80 marker:text-violet-300">
+            <li>Which artist has worked on similar designs?</li>
+            <li>Can I see an example at the size I’m considering?</li>
+            <li>How would the design change in black and grey rather than colour?</li>
+            <li>What should I know about preparation and aftercare?</li>
+          </ul>
+        </div>
+      </section>
 
-      {/* ===================== ABOUT ===================== */}
-      <section id="about" className="sec-dark mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="scroll-fade-up grid gap-12 lg:grid-cols-2 lg:gap-20 lg:items-center">
+      <section className="sec-mid py-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <h2 className="section-title text-center">From idea to appointment</h2>
+          <ol className="mt-9 grid gap-5 sm:grid-cols-3">
+            {[
+              "Share your idea and what matters most to you about the design.",
+              "Discuss the artist, size, placement and an estimate for your piece.",
+              "Confirm the location and time with the studio before you visit.",
+            ].map((step, i) => (
+              <li className="glass glass-hover rounded-2xl p-6" key={step}>
+                <span className="eyebrow">Step {i + 1}</span>
+                <p className="mt-3 leading-relaxed text-white/80">{step}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="booking" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-20">
+        <div className="glass grid gap-7 rounded-3xl p-5 sm:p-9 lg:grid-cols-2 lg:gap-14 lg:p-12">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-violet-400">
-              About AMAX
-            </p>
-            <h2 className="font-display mt-3 text-5xl font-bold text-white sm:text-6xl">
-              Crafted for You,
-              <br />
-              <span className="gradient-text italic">Not the Queue</span>
-            </h2>
-            <p className="mt-7 leading-relaxed text-white/70">
-              {siteConfig.about}
-            </p>
-            <p className="mt-4 leading-relaxed text-white/55">
-              {siteConfig.mobileService}
-            </p>
-            <a
-              href="/about"
-              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-violet-400 transition hover:text-violet-300"
-            >
-              Learn More
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-          </div>
-
-          <div className="glass rounded-2xl p-6 sm:p-8">
-            <ul className="space-y-5">
-              {[
-                "Clean technique and professional equipment standards",
-                "Thorough consultation before every session",
-                "Detailed aftercare guidance for optimal healing",
-                "Custom design collaboration when requested",
-                "Respect for your time and comfort throughout",
-              ].map((item, i) => (
-                <li key={item} className="flex items-start gap-4">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-xs font-bold text-violet-400">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-sm leading-relaxed text-white/75">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <div className="section-divider" />
-
-      {/* ===================== TESTIMONIALS ===================== */}
-      <section className="sec-mid py-24">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="scroll-fade-up mb-14 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-violet-400">
-              Client Experiences
-            </p>
-            <h2 className="font-display mt-3 text-5xl font-bold text-white sm:text-6xl">
-              What Clients Say
-            </h2>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-3">
-            {testimonials.map((t) => (
-              <article
-                key={t.name}
-                className="scroll-fade-up glass glass-hover rounded-2xl p-7"
-              >
-                <div className="flex gap-1 text-violet-300">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <svg key={i} width="13" height="13" viewBox="0 0 14 14" fill="currentColor">
-                      <path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.3 3.3 12.3l.7-4.1L1 5.3l4.2-.7L7 1z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="mt-5 text-sm leading-relaxed text-white/70">
-                  &ldquo;{t.text}&rdquo;
-                </p>
-                <div className="mt-6 flex items-center gap-3 border-t border-white/[0.06] pt-5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-violet-600/50 to-purple-700/50 text-sm font-bold text-violet-300">
-                    {t.name[0]}
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-white/80">{t.name}</p>
-                    <p className="text-xs text-white/55">{t.location}, ON</p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="section-divider" />
-
-      {/* ===================== BOOKING ===================== */}
-      <section id="booking" className="sec-dark mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="scroll-fade-up overflow-hidden rounded-3xl border border-white/[0.07]" style={{ background: "radial-gradient(ellipse at 0% 0%, rgba(124,58,237,0.12) 0%, transparent 50%), rgba(255,255,255,0.02)" }}>
-          <div className="grid gap-0 lg:grid-cols-2">
-            <div className="p-8 sm:p-12">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-violet-400">
-                Get Started
-              </p>
-              <h2 className="font-display mt-3 text-5xl font-bold text-white sm:text-6xl">
-                Request Your
-                <br />
-                <span className="gradient-text italic">Session</span>
-              </h2>
-              <p className="mt-6 leading-relaxed text-white/40">
-                {siteConfig.bookingNote}
-              </p>
-              <div className="mt-10 space-y-5 border-t border-white/[0.06] pt-8 text-sm">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-white/30">Email</p>
-                  <p className="mt-1 text-white/50">{siteConfig.email}</p>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-white/30">Phone</p>
-                  <p className="mt-1 text-white/50">{siteConfig.phone}</p>
-                </div>
-              </div>
-            </div>
-            <div className="border-t border-white/[0.06] p-8 sm:border-l sm:border-t-0 sm:p-12">
-              <BookingForm />
+            <p className="eyebrow">Consultations</p>
+            <h2 className="section-title">Tell us about <span className="gradient-text italic">your tattoo</span></h2>
+            <p className="mt-5 leading-relaxed text-white/80">{siteConfig.bookingNote}</p>
+            <div className="mt-5 flex flex-col items-start border-t border-white/15 pt-4 text-violet-200">
+              <a className="py-2 hover:text-white" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+              <StudioPhone />
             </div>
           </div>
+          <BookingForm />
         </div>
       </section>
 
-      <div className="section-divider" />
-
-      {/* ===================== FAQ ===================== */}
-      <section id="faq" className="sec-mid py-24">
-        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="scroll-fade-up mb-14 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-violet-400">
-              Common Questions
-            </p>
-            <h2 className="font-display mt-3 text-5xl font-bold text-white sm:text-6xl">
-              FAQ
-            </h2>
-          </div>
-
+      <section id="faq" className="sec-mid py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <h2 className="section-title mb-9 text-center">Tattoo questions</h2>
           <div className="grid gap-4">
-            {faqItems.map((item, index) => (
-              <article
-                key={index}
-                className="scroll-fade-up glass glass-hover rounded-2xl p-6"
-              >
+            {faqItems.slice(0, 4).map((item) => (
+              <article key={item.id} className="glass glass-hover rounded-2xl p-6">
                 <h3 className="font-semibold text-white">{item.question}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/65">{item.answer}</p>
+                <p className="mt-3 leading-relaxed text-white/75">{item.answer}</p>
               </article>
             ))}
           </div>
-
-          <div className="mt-10 text-center">
-            <a
-              href="/faq"
-              className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-violet-400 transition hover:text-violet-300"
-            >
-              View All FAQs
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-          </div>
+          <Link href="/faq" className="mt-6 inline-flex min-h-11 items-center font-semibold text-violet-300 hover:text-white">
+            Read all tattoo FAQs →
+          </Link>
         </div>
       </section>
 
-      <div className="section-divider" />
-
-      {/* ===================== SERVICE AREA ===================== */}
-      <section id="locations" className="sec-dark mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="scroll-fade-up mb-12">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-violet-400">
-            Where We Serve
-          </p>
-          <h2 className="font-display mt-3 text-5xl font-bold text-white sm:text-6xl">
-            Service Area
-          </h2>
-          <p className="mt-4 max-w-xl text-white/60">
-            Based in Aurora, Ontario. Mobile sessions available within ~25 km for approved bookings.
-          </p>
-        </div>
-        <CoverageMap locations={serviceLocations} />
+      <section id="locations" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <p className="eyebrow">Aurora and nearby communities</p>
+        <h2 className="section-title">Visiting the studio</h2>
+        <p className="mt-4 mb-8 max-w-2xl leading-relaxed text-white/75">
+          <Link href="/locations/aurora" className="text-violet-300 underline">Plan your Aurora consultation</Link>.
+          {" "}Choose your community for guidance before travelling, or{" "}
+          <Link href="/locations" className="text-violet-300 underline">see all area guides</Link>.
+        </p>
+        <CoverageMap locations={serviceLocations.map(({ name, slug }) => ({ name, slug }))} />
       </section>
-
-    </main>
+    </ConsultationPage>
   );
 }

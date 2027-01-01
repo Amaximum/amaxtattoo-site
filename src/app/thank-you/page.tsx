@@ -3,24 +3,26 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Thank You | AMAX Tattoo",
-  description: "Your booking request has been received. We will contact you soon.",
+  title: "Consultation Next Steps | AMAX Tattoo",
+  description: "What to expect after sending a consultation request to AMAX Tattoo in Aurora.",
+  robots: { index: false, follow: true },
 };
 
 export default function ThankYouPage() {
   return (
-    <main className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <main id="main" className="relative min-h-[80svh] flex items-center justify-center overflow-hidden">
       {/* Background photo */}
       <Image
         src="/Pic/WhatsApp Image 2023-01-14 at 5.52.42 AM (1).jpeg"
-        alt="AMAX Tattoo work"
+        alt=""
+        sizes="100vw"
         fill
         className="object-cover object-center"
-        priority
+        preload
       />
 
       {/* Dark overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/85 to-black/90" />
 
       {/* Glow orb */}
       <div
@@ -39,7 +41,7 @@ export default function ThankYouPage() {
           </svg>
         </div>
 
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400 mb-4">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-200 mb-4">
           AMAX Tattoo
         </p>
 
@@ -50,24 +52,25 @@ export default function ThankYouPage() {
         <div className="h-px w-24 mx-auto bg-gradient-to-r from-transparent via-violet-500/60 to-transparent mb-8" />
 
         <p className="text-xl text-white/80 leading-relaxed mb-4">
-          Your booking request has been received.
+          After sending a request, look for a reply from the studio.
         </p>
-        <p className="text-white/55 leading-relaxed mb-12">
-          We will review your request and get back to you as soon as possible to confirm your session details and discuss your tattoo project.
+        <p className="text-white/90 leading-relaxed mb-12">
+          This page doesn’t confirm delivery or book a time. Check your spam folder if you haven’t heard back.
+          Confirm availability, pricing and your appointment with the studio before visiting.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="/"
-            className="rounded-lg bg-gradient-to-r from-violet-600 to-purple-600 px-8 py-4 text-sm font-bold uppercase tracking-[0.1em] text-white shadow-lg shadow-violet-900/40 transition hover:from-violet-500 hover:to-purple-500"
+            className="primary-cta"
           >
             Back to Home
           </Link>
           <Link
             href="/contact"
-            className="rounded-lg border border-white/15 bg-white/5 px-8 py-4 text-sm font-bold uppercase tracking-[0.1em] text-white/80 backdrop-blur-sm transition hover:bg-white/10 hover:text-white"
+            className="secondary-cta"
           >
-            Submit Another
+            Contact the studio
           </Link>
         </div>
       </div>
