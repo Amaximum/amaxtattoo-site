@@ -5,7 +5,7 @@ export const siteConfig = {
   domain: "https://www.amaxtattoo.com",
   telephone: studioPhone,
   phone: studioPhone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "$1-$2-$3"),
-  email: "booking@amaxtattoo.com",
+  email: "tattooandmax@gmail.com",
   instagram: "https://www.instagram.com/amaxtattoo/",
   facebook: "https://www.facebook.com/profile.php?id=61584157747508",
   serviceArea: "Aurora, Ontario",
