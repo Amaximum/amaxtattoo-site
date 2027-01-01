@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BookingLink } from "@/components/booking-navigation";
 import { siteConfig } from "@/content/site-content";
 import { getPageMetadata } from "@/lib/location-metadata";
 
@@ -27,9 +28,9 @@ export default function AboutPage() {
           <h1 className="font-display mt-3 text-4xl font-bold text-white sm:text-6xl">
             Two tattoo artists in <span className="gradient-text italic">Aurora</span>
           </h1>
-          <Link href="/contact#booking" className="mt-4 inline-flex min-h-11 items-center font-semibold text-violet-300 underline underline-offset-4">
+          <BookingLink source="about" href="/contact#booking" className="mt-4 inline-flex min-h-11 items-center font-semibold text-violet-300 underline underline-offset-4">
             Ask about an artist’s availability
-          </Link>
+          </BookingLink>
           <div className="mt-5 h-px w-full bg-gradient-to-r from-violet-500/40 via-purple-500/20 to-transparent" />
         </header>
 
@@ -42,16 +43,16 @@ export default function AboutPage() {
             <p className="mt-4 leading-relaxed text-white/80">
               Browse the <Link href="/#portfolio" className="text-violet-300 underline">studio portfolio</Link>{" "}
               or find AMAX Tattoo on{" "}
-              <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition">Instagram</a>
+              <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" className="text-violet-400 underline hover:text-violet-300 transition">Instagram</a>
               {" "}and{" "}
-              <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition">Facebook</a>
+              <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" className="text-violet-400 underline hover:text-violet-300 transition">Facebook</a>
               .
             </p>
           </section>
 
           <section className="rounded-2xl border border-violet-500/20 bg-violet-500/5 p-8">
             <h2 className="font-display mb-4 text-2xl font-bold text-white">
-              Choosing an artist
+              How do I choose a tattoo artist?
             </h2>
             <p className="leading-relaxed text-white/80">
               For a floral piece, look at the edges of a petal and the spaces between leaves.

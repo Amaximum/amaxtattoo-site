@@ -9,13 +9,14 @@ export default function RichmondHillPage() {
     <LocationLandingPage
       slug="richmond-hill"
       photos={[15, 34, 24, 18, 11, 29, 33, 14]}
-      heading="How to compare studios before making the trip"
-      question="Will a cover-up hide every line?"
-      answer="That depends on the existing ink and the new design. The photos below show different ways of using light and dark, not promised cover-up results or before-and-after pairs."
+      heading="How to compare a Richmond Hill tattoo shop with our studio"
+      question="Can I discuss a cover-up before driving from Richmond Hill?"
+      answer="Ask how to share a current photo privately and whether the artist needs to see the ink in person. Not every line can be hidden. The examples below show shading, not before-and-after results."
     >
       <p>
-        If you’re looking for a tattoo shop near Richmond Hill, compare examples on the same
-        part of the body as your idea. The darker petals in photo 15 and the open outlines in
+        If you’re looking for a tattoo shop near Richmond Hill, go beyond the list of tattoo
+        services. Ask to see work at a similar size on the same part of the body.
+        The darker petals in photo 15 and the open outlines in
         photo 34 show two ways a floral design can read. Which balance of shading and fine lines
         would you want at your preferred size?
       </p>
@@ -25,9 +26,9 @@ export default function RichmondHillPage() {
         email and whether the first visit to Aurora is for a consultation or a session.
       </p>
       <p>
-        For a <Link href="/faq#cover-ups">tattoo cover-up enquiry</Link>, include the length and
+        For a <Link href="/#cover-up-tattoos">tattoo cover-up</Link>, include the length and
         width of the existing ink. Explain which lines you would keep and what you want to
-        change. A solid dark area may leave less room for a fine line design.
+        change. A solid dark area may <Link href="/faq#cover-ups">limit your options</Link> for a fine line design.
       </p>
     </LocationLandingPage>
   );

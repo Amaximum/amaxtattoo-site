@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/services",
-        destination: "/locations",
+        destination: "/#services",
         permanent: true,
       },
       {

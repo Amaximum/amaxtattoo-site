@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BookingLink } from "@/components/booking-navigation";
 import { faqItems } from "@/content/site-content";
 import { getPageMetadata } from "@/lib/location-metadata";
 
@@ -21,9 +22,9 @@ export default function FAQPage() {
             <a href="#cover-ups" className="text-violet-300 underline">cover-ups</a> or{" "}
             <a href="#visit" className="text-violet-300 underline">planning your visit</a>.
           </p>
-          <Link href="/contact#booking" className="mt-3 inline-flex min-h-11 items-center font-semibold text-violet-300 underline underline-offset-4">
+          <BookingLink source="faq" href="/contact#booking" className="mt-3 inline-flex min-h-11 items-center font-semibold text-violet-300 underline underline-offset-4">
             Ask about your own design
-          </Link>
+          </BookingLink>
         </header>
         <div className="grid gap-4">
           {faqItems.map((item) => (
@@ -54,6 +55,7 @@ export default function FAQPage() {
               )}
               {item.id === "visit" && (
                 <p className="mt-3 leading-relaxed text-white/80">
+                  <Link href="/locations/aurora" className="text-violet-300 underline">Plan your Aurora visit</Link>.{" "}
                   For public inspection information about personal service settings, see{" "}
                   <a href="https://www.york.ca/health/inspections-investigations-and-monitoring/yorksafe-inspection-program/yorksafe-inspection" className="text-violet-300 underline" rel="noreferrer">
                     York Region’s YorkSafe inspection reports

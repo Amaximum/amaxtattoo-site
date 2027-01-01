@@ -1,9 +1,10 @@
 "use client";
 
-import { createContext, useContext, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, useContext, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { siteConfig } from "@/content/site-content";
 import { StudioPhone } from "@/components/studio-phone";
+import { useBookingReturn } from "@/components/booking-navigation";
 import type { portfolio } from "@/content/portfolio";
 import { acceptedBooking, analyticsAllowed, trackTattooEvent } from "@/lib/analytics";
 import { fieldLimits, serviceTypes, timeSlots, todayInToronto, validateBooking } from "@/lib/booking-validation";
@@ -32,7 +33,16 @@ export function BookingForm() {
   const started = useRef(false);
   const submitting = useRef(false);
   const requestId = useRef<string | null>(null);
+  const nameInput = useRef<HTMLInputElement>(null);
+  const returnToOpener = useBookingReturn(nameInput);
   const router = useRouter();
+
+  // The selected-photo summary is inserted above the focused field in the same click.
+  useLayoutEffect(() => {
+    if (selection?.photo && document.activeElement === nameInput.current) {
+      nameInput.current?.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+  }, [selection?.photo]);
 
   function reportError(message: string) {
     setError(message);
@@ -95,6 +105,11 @@ export function BookingForm() {
       action="/api/booking"
       method="post"
       onSubmit={handleSubmit}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && !event.defaultPrevented && !loading && !event.nativeEvent.isComposing) {
+          returnToOpener?.();
+        }
+      }}
       onInvalid={(event) => {
         if (event.target === event.currentTarget.querySelector("input:invalid, select:invalid, textarea:invalid")) {
           trackTattooEvent("form_error");
@@ -126,7 +141,7 @@ export function BookingForm() {
       )}
       <label>
         Name
-        <input name="name" required autoComplete="name" maxLength={fieldLimits.name} className={inputClass} />
+        <input ref={nameInput} name="name" required autoComplete="name" maxLength={fieldLimits.name} className={inputClass} />
       </label>
       <label>
         Email
@@ -197,6 +212,11 @@ export function BookingForm() {
             <a className="py-3" href={`mailto:${siteConfig.email}`}>Email the studio</a>
           </div>
         </div>
+      )}
+      {returnToOpener && !loading && (
+        <button type="button" onClick={returnToOpener} className="min-h-11 text-violet-200 underline underline-offset-4 hover:text-white">
+          Back to where I was
+        </button>
       )}
     </form>
   );

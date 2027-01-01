@@ -9,25 +9,29 @@ export default function AuroraPage() {
     <LocationLandingPage
       slug="aurora"
       photos={[1, 3, 12, 14, 16, 34, 39, 44]}
-      heading="Plan your visit to our Aurora studio"
-      question="Can I stop in to discuss my idea?"
-      answer="Contact us first. Confirm the address, time and which artist you’ll meet before setting out. If you need step-free access or other arrangements, ask about them when planning the visit."
+      heading="Before you visit the studio"
+      question="Can I stop by the Aurora studio to discuss my idea?"
+      answer="Contact us first to agree on a time and confirm which artist you’ll meet. If you need step-free access or other arrangements, ask about them before you travel."
     >
+      <h3 className="font-semibold text-white">Where should I go for my appointment?</h3>
       <p>
-        Once you’ve explored our <Link href="/#services">tattoo services</Link>, use your
-        consultation to decide what to keep simple and where to add detail.
-        Compare the bold shadows in the owl in photo 1 with the open space around the stems
-        in photo 3. Which effect would you want to see from across the room?
+        Visit AMAX Tattoo in Aurora, Ontario, for a consultation about our <Link href="/#services">tattoo services</Link>.
+        Confirm the street address, entrance and arrival time directly with us.
+        The <Link href="/#locations">area map</Link> shows the town, not the studio entrance.
+        Ask about parking or drop-off directions if you need them.
       </p>
+      <h3 className="font-semibold text-white">Will I get tattooed on my first visit?</h3>
       <p>
-        For a new tattoo, bring a rough size and two possible placements. For a{" "}
-        <Link href="/faq#cover-ups">cover-up</Link>, start with the piece you already have.
-        If you have a colour palette in mind, describe it in your own words.
+        Not necessarily. Check whether your visit is for a design discussion or a tattoo
+        session, how much time to allow and whether you’ll need to return. A preferred
+        date on the form isn’t a confirmed appointment.
       </p>
+      <h3 className="font-semibold text-white">What should I bring to the consultation?</h3>
       <p>
-        There are two artists at AMAX Tattoo. Ask to see similar work by the artist you’re
-        considering, including healed examples if available. Before starting, discuss their
-        setup, the estimate and the aftercare instructions you’ll take home.
+        Ask what identification you’ll need. For a <Link href="/#custom-tattoos">custom tattoo</Link>,
+        bring rough dimensions, a placement idea and a <a href="#portfolio">photo number</a>.
+        For a <Link href="/faq#cover-ups">cover-up</Link>, ask how to share a current photo
+        privately before you come in. Discuss the estimate and aftercare with your artist.
       </p>
     </LocationLandingPage>
   );

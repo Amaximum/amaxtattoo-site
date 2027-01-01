@@ -3,6 +3,7 @@ import Image from "next/image";
 import { mainNav, siteConfig } from "@/content/site-content";
 import { StudioPhone } from "@/components/studio-phone";
 import { AnalyticsConsent } from "@/components/analytics-consent";
+import { BookingLink } from "@/components/booking-navigation";
 
 export function SiteFooter() {
   return (
@@ -47,6 +48,7 @@ export function SiteFooter() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  prefetch={false}
                   className="inline-flex min-h-11 min-w-11 items-center text-sm text-white/80 transition hover:text-white"
                 >
                   {item.label}
@@ -92,19 +94,20 @@ export function SiteFooter() {
               </a>
             </li>
           </ul>
-          <Link
+          <BookingLink
+            source="footer"
             href="/#booking"
             className="primary-cta mt-5"
           >
             Consultation form
-          </Link>
+          </BookingLink>
         </div>
       </div>
 
       <div className="border-t border-white/[0.04] py-5 text-center text-xs text-white/65">
         <p>
           © {new Date().getFullYear()} {siteConfig.brand}. All rights reserved.
-          <span className="mx-2 text-white/10">·</span>
+          <span aria-hidden="true" className="mx-2">·</span>
           Aurora, Ontario, Canada
         </p>
         <AnalyticsConsent settings />
@@ -117,7 +120,7 @@ export function SiteFooter() {
           >
             amaximumconstruction.com
           </a>
-          <span className="text-white/10">·</span>
+          <span aria-hidden="true">·</span>
           <a
             href="https://besttorontodecks.com/"
             target="_blank"
@@ -126,7 +129,7 @@ export function SiteFooter() {
           >
             besttorontodecks.com
           </a>
-          <span className="text-white/10">·</span>
+          <span aria-hidden="true">·</span>
           <a
             href="https://npak.ca/"
             target="_blank"

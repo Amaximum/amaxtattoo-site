@@ -33,11 +33,15 @@ main, footer {
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 
-/* Skip initial layout of the long home sections, keeping their anchor space. */
+/* Skip layout of offscreen sections until needed, but always resolve anchor destinations. */
 @media screen {
-  html:not(:has(:target)) #main > :is(#about, #faq, #locations):not(:focus-within) {
+  html:not(:has(:target)) #main > :is(#about, #faq, #locations, #services, #booking):not(:focus-within) {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 46rem;
+  }
+
+  html:not(:has(:target)) #main > #booking:not(:focus-within) {
+    contain-intrinsic-block-size: auto 85rem;
   }
 }
 
@@ -92,6 +96,13 @@ main, footer {
 @container masthead (width < 21rem) {
   .header-actions .studio-phone { padding-inline: 7px; gap: 4px; }
   .header-actions .primary-cta { padding-inline: 6px; }
+}
+
+@media (max-width: 359px) {
+  section.hero-mesh > div:first-child { padding-block-start: 1rem; }
+  section.hero-mesh h1 { font-size: 1.875rem; margin-top: .5rem; }
+  section.hero-mesh h1 + p { font-size: 1rem; margin-top: .75rem; }
+  section.hero-mesh h1 + p + div { margin-top: 1rem; }
 }
 
 @media (max-width: 1023px) and (min-height: 460px) {
@@ -203,6 +214,8 @@ select option {
 input[type="date"] {
   appearance: none;
   color-scheme: dark;
+  /* The browser's localized date hint shouldn't download another font subset. */
+  font-family: system-ui, sans-serif;
 }
 
 /* =====================
@@ -395,8 +408,8 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     animation: none;
     transition-duration: 0s;
   }
+}
 
-  @media (forced-colors: active) {
-    .gradient-text { -webkit-text-fill-color: currentColor; }
-  }
+@media (forced-colors: active) {
+  .gradient-text { -webkit-text-fill-color: currentColor; }
 }

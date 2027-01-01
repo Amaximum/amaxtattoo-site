@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { BookingLink } from "@/components/booking-navigation";
 import { serviceLocations, siteConfig } from "@/content/site-content";
 import { getPageMetadata } from "@/lib/location-metadata";
 
 export const metadata = getPageMetadata(
   "/locations",
-  "Visiting Our Aurora Tattoo Studio",
-  "Find your community, explore tattoo ideas and plan a visit to Aurora. Ask AMAX Tattoo about consultation options before making the trip.",
+  "Areas We Serve Around Aurora, Ontario",
+  "Find your community in the AMAX Tattoo area guides. Compare tattoo ideas and plan a trip to our Aurora studio from Newmarket, Richmond Hill or nearby towns.",
 );
 
 export default function LocationsPage() {
@@ -25,14 +26,14 @@ export default function LocationsPage() {
             {siteConfig.brand}
           </p>
           <h1 className="font-display mt-3 text-4xl font-bold text-white sm:text-6xl">
-            Visiting our Aurora studio
+            Tattoo guides by community
           </h1>
           <p className="mt-4 max-w-2xl text-white/75">
-            We’re based in Aurora, Ontario. Choose your community for design examples and questions
-            to ask before you travel. These are guides, not additional studio locations.
+            AMAX Tattoo has one studio in Aurora, Ontario. Choose your community for portfolio
+            examples and questions to ask before travelling. The towns below are not branches.
           </p>
-          <Link href="/contact#booking" className="mt-3 inline-flex min-h-11 items-center font-semibold text-violet-300 underline underline-offset-4">
-            Ask about a visit to Aurora
+          <Link href="/locations/aurora" className="mt-3 inline-flex min-h-11 items-center font-semibold text-violet-300 underline underline-offset-4">
+            Visiting the studio? Start with the Aurora guide
           </Link>
           <div className="mt-5 h-px w-full bg-gradient-to-r from-violet-500/40 via-purple-500/20 to-transparent" />
         </header>
@@ -65,7 +66,7 @@ export default function LocationsPage() {
           <h2 className="font-display text-2xl font-bold text-white">Don’t see your town?</h2>
           <p className="mt-4 text-white/75">
             Start with our <Link href="/#services" className="text-violet-300 underline">tattoo services</Link>{" "}
-            and <Link href="/contact" className="text-violet-300 underline">contact us</Link> with your town
+            and <BookingLink source="locations" href="/contact#booking" className="text-violet-300 underline">contact us</BookingLink> with your town
             and your idea. Ask what can be planned by email before coming to Aurora.
           </p>
         </section>

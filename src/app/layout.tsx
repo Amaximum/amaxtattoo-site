@@ -6,6 +6,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { AnalyticsConsent } from "@/components/analytics-consent";
+import { BookingNavigation } from "@/components/booking-navigation";
 import { siteConfig } from "@/content/site-content";
 import { generateOrganizationSchema } from "@/lib/schema";
 
@@ -62,10 +63,12 @@ export default function RootLayout({
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-violet-800 focus:p-4">
           Skip to content
         </a>
-        <SiteHeader />
-        <AnalyticsConsent />
-        {children}
-        <SiteFooter />
+        <BookingNavigation>
+          <SiteHeader />
+          <AnalyticsConsent />
+          {children}
+          <SiteFooter />
+        </BookingNavigation>
       </body>
     </html>
   );

@@ -9,9 +9,9 @@ export const siteConfig = {
   instagram: "https://www.instagram.com/amaxtattoo/",
   facebook: "https://www.facebook.com/profile.php?id=61584157747508",
   serviceArea: "Aurora, Ontario",
-  title: "Tattoo Studio in Aurora, Ontario",
+  title: "Tattoo Services in Aurora, Ontario",
   description:
-    "Explore tattoo services in Aurora, Ontario. Compare work by our two tattoo artists, choose a reference and ask AMAX Tattoo about design, placement and pricing.",
+    "Explore custom tattoos, cover-ups and colour work at our tattoo studio in Aurora, Ontario. Browse the AMAX Tattoo portfolio and request a consultation.",
   about:
     "We’re a team of two tattoo artists in Aurora, Ontario. Start with a piece in our portfolio or an idea of your own. Tell us what you’d like to keep, what you’d change and where you picture it.",
   bookingNote:
@@ -23,6 +23,7 @@ export const siteConfig = {
 export const mainNav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/#services", label: "Services" },
   { href: "/#portfolio", label: "Portfolio" },
   { href: "/locations", label: "Locations" },
   { href: "/faq", label: "FAQ" },
@@ -97,8 +98,8 @@ export const serviceLocations: ServiceLocation[] = [
   {
     slug: "aurora",
     name: "Aurora",
-    title: "Tattoo Consultations in Aurora, ON",
-    intro: "Planning a visit to AMAX Tattoo in Aurora? Meet the studio through our work, compare design options and find out what to ask before your appointment.",
+    title: "Visit Our Aurora Tattoo Studio",
+    intro: "Plan your visit to AMAX Tattoo in Aurora, Ontario. Find out how to confirm the studio address, what to bring and whether to expect a consultation or a session.",
     distanceKm: 0, lat: 44.0065, lng: -79.4504,
   },
   {
@@ -112,7 +113,7 @@ export const serviceLocations: ServiceLocation[] = [
     slug: "richmond-hill",
     name: "Richmond Hill",
     title: "Choosing a Tattoo Studio near Richmond Hill",
-    intro: "Comparing tattoo shops in Richmond Hill and Aurora? Explore work by our two Aurora artists and find out what to ask about a new tattoo or a cover-up before travelling.",
+    intro: "Comparing tattoo shops in Richmond Hill? See shaded and outline designs by our Aurora artists. Ask about a custom tattoo or a cover-up before you visit.",
     distanceKm: 12, lat: 43.8828, lng: -79.4403,
   },
   {

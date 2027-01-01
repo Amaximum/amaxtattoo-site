@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { mainNav, siteConfig } from "@/content/site-content";
 import { trackTattooEvent } from "@/lib/analytics";
 import { StudioPhone } from "@/components/studio-phone";
+import { BookingLink } from "@/components/booking-navigation";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -106,9 +107,9 @@ export function SiteHeader() {
         </nav>
         <div className="header-actions ml-auto flex items-center gap-1.5 sm:gap-3 lg:ml-0" data-bottom={showBar && !menuOpen}>
           <StudioPhone compact />
-          <Link className="primary-cta" aria-label="Book Consultation" href={hasForm ? "#booking" : "/contact#booking"}>
+          <BookingLink source="header" className="primary-cta" aria-label="Book Consultation" href={hasForm ? "#booking" : "/contact#booking"}>
             <span>Book<span className="action-detail"> Consultation</span></span>
-          </Link>
+          </BookingLink>
         </div>
         <button
           type="button"
@@ -138,6 +139,7 @@ export function SiteHeader() {
           <Link
             key={item.href}
             href={item.href}
+            tabIndex={0}
             aria-current={path === item.href ? "page" : undefined}
             className="block rounded-lg px-3 py-3 font-medium text-white/90 hover:bg-white/10 aria-[current=page]:text-violet-200"
           >

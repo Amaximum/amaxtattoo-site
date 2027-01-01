@@ -2,29 +2,13 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { BookingForm, ConsultationPage } from "@/components/booking-form";
+import { BookingLink } from "@/components/booking-navigation";
 import { PortfolioCarousel } from "@/components/portfolio-carousel";
+import { StudioHighlights } from "@/components/studio-highlights";
 import { StudioPhone } from "@/components/studio-phone";
-import { portfolio, portfolioPhoto } from "@/content/portfolio";
+import { portfolioPhoto } from "@/content/portfolio";
 import { getLocation, siteConfig } from "@/content/site-content";
 import { locationBreadcrumbs } from "@/lib/schema";
-
-export function StudioHighlights() {
-  return (
-    <dl className="sec-mid grid grid-cols-2 border-y border-white/10 text-center md:grid-cols-4">
-      {[
-        ["Studio", "Aurora"],
-        ["Tattoo artists", "2"],
-        ["Portfolio photos", portfolio.length],
-        ["Quote currency", "CAD"],
-      ].map(([label, value]) => (
-        <div key={label} className="flex flex-col-reverse items-center border-white/10 px-2 py-6 not-last:border-r sm:py-9">
-          <dt className="mt-1 text-xs font-semibold tracking-wider text-white/75 uppercase">{label}</dt>
-          <dd className="font-display gradient-text text-3xl font-bold">{value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
 
 type LocationGuide = {
   slug: string;
@@ -53,19 +37,19 @@ export function LocationLandingPage({ slug, photos, heading, children, question,
               <span aria-hidden="true">/</span>
               <span aria-current="page">{location.name}</span>
             </nav>
-            <p className="eyebrow">AMAX Tattoo · Aurora, Ontario</p>
+            <p className="eyebrow">AMAX Tattoo · Aurora, ON</p>
             <h1 className="font-display mt-4 text-3xl leading-tight font-bold text-white min-[360px]:text-4xl sm:text-5xl lg:text-6xl">
               {slug === "aurora" ? "Tattoo consultations in" : "Tattoos near"}{" "}
               <span className="text-violet-200 italic">{location.name}</span>
             </h1>
             <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-white/90 min-[360px]:text-lg">{location.intro}</p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-              <a href="#booking" className="primary-cta">Request a consultation</a>
-              <a href="#services" className="secondary-cta">Explore design ideas</a>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 max-[430px]:[&_a]:px-2 md:justify-start">
+              <BookingLink source="guide" className="primary-cta">Request a consultation</BookingLink>
+              <a href="#services" className="secondary-cta">{slug === "aurora" ? "Plan your visit" : "Explore design ideas"}</a>
             </div>
           </div>
           <div className="relative mx-auto aspect-[4/5] w-full max-w-72 sm:max-w-80 lg:max-w-96">
-            <Image src={works[0].src} alt={works[0].alt} fill preload decoding="sync" sizes="(min-width: 1024px) 384px, (min-width: 640px) 320px, 288px" className="object-contain" />
+            <Image src={works[0].src} alt={works[0].alt} fill preload fetchPriority="high" decoding="sync" sizes="(min-width: 1088px) 384px, (min-width: 1024px) 35vw, (min-width: 768px) 36vw, (min-width: 640px) 320px, 288px" className="object-contain" />
           </div>
         </div>
       </section>
@@ -116,7 +100,7 @@ export function LocationLandingPage({ slug, photos, heading, children, question,
       </section>
 
       <nav aria-label="Plan your project" className="mx-auto flex max-w-5xl flex-wrap gap-x-7 gap-y-2 px-4 pb-14 text-violet-200 underline underline-offset-4 sm:px-6 lg:px-8">
-        <Link href="/#services" className="py-3">Tattoo services at our Aurora studio</Link>
+        <Link href="/#services" className="py-3">All tattoo services</Link>
         <Link href="/faq#pricing" className="py-3">What affects your quote</Link>
         <Link href="/locations" className="py-3">All community guides</Link>
       </nav>

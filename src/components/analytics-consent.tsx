@@ -6,6 +6,15 @@ import { mainNav, serviceLocations, siteConfig } from "@/content/site-content";
 import { restoreChecks, syncAnalytics } from "@/lib/analytics";
 
 const key = "amax-tattoo:analytics";
+// Hide only the server-rendered prompt before first paint. Consent still requires readChoice and syncAnalytics.
+const restorePrompt = `try {
+  if (["allow", "decline"].includes(localStorage.getItem(${JSON.stringify(key)}))) {
+    document.currentScript.parentElement.hidden = true;
+  }
+} catch (error) {
+  if (!(error instanceof DOMException)) throw error;
+  console.warn("Cookie choice could not be read before display.");
+}`;
 type Choice = "allow" | "decline";
 let temporary: Choice | null = null;
 
@@ -85,7 +94,8 @@ export function AnalyticsConsent({ settings = false }: { settings?: boolean }) {
   if (choice) return null;
 
   return (
-    <aside aria-label="Analytics cookies" className="border-b border-white/15 bg-[#181328]">
+    <aside aria-label="Analytics cookies" suppressHydrationWarning className="border-b border-white/15 bg-[#181328]">
+      <script dangerouslySetInnerHTML={{ __html: restorePrompt }} />
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <p className="max-w-xl text-sm leading-relaxed text-white/90">
           Optional Google Analytics cookies help us improve the site.

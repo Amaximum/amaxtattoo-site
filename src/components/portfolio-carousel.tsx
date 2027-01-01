@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useContext, useEffect, useRef, useState, type PointerEvent } from "react";
 import { PhotoSelection } from "@/components/booking-form";
+import { BookingLink } from "@/components/booking-navigation";
 import type { portfolio } from "@/content/portfolio";
 import { trackTattooEvent } from "@/lib/analytics";
 
@@ -73,8 +74,8 @@ export function PortfolioCarousel({ items }: { items: typeof portfolio }) {
   );
 
   const request = (
-    <a
-      href="#booking"
+    <BookingLink
+      source="photo"
       className="primary-cta"
       onClick={() => {
         selection.select(photo);
@@ -83,7 +84,7 @@ export function PortfolioCarousel({ items }: { items: typeof portfolio }) {
       }}
     >
       Request a Similar Tattoo
-    </a>
+    </BookingLink>
   );
 
   return (

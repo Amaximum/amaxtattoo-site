@@ -10,13 +10,13 @@ export default function KingCityPage() {
       slug="king-city"
       photos={[37, 16, 27, 30, 1, 9, 23, 44]}
       heading="Planning a sleeve around existing work"
-      question="Can I start with one section?"
-      answer="Tell the artist which section you want first and where the sleeve might eventually end. Ask which edges should stay open so that a future piece has room."
+      question="How many trips from King City should I plan for a sleeve?"
+      answer="There’s no fixed number. Tell the artist which section you want first and where the sleeve might end. Ask which edges to leave open and how to space return visits to Aurora."
     >
       <p>
         Think about the view from the front, side and back of your arm. The bands in photo 37
         follow the curve of the shoulder, while the scene in photo 16 has one main focal point.
-        Which approach suits your idea for a half or full sleeve?
+        Which approach suits your idea for a <Link href="/#custom-tattoos">custom half or full sleeve</Link>?
       </p>
       <p>
         If you’ll travel from King City, ask what can be planned before you come in and whether

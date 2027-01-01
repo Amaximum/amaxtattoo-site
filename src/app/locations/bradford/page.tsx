@@ -10,12 +10,13 @@ export default function BradfordPage() {
       slug="bradford"
       photos={[12, 34, 15, 11, 28, 24, 18, 3]}
       heading="What makes two tattoo estimates different?"
-      question="Can I give a budget before choosing a design?"
-      answer="You can mention a range in Canadian dollars. Ask which details could be simplified or spaced differently, and whether a different size would change the estimate."
+      question="What should I include when asking for a quote from Bradford?"
+      answer="Give a size, placement and budget range in Canadian dollars. Ask what a simpler version would cost and whether the estimate would cover all the visits you’d need in Aurora."
     >
       <p>
         Compare the shaded petals of the wrist rose in photo 12 with the larger outlined
-        flowers in photo 34. Size alone doesn’t tell you how much work is involved. Include
+        flowers in photo 34. Size alone doesn’t tell you how much work a{" "}
+        <Link href="/#custom-tattoos">custom tattoo</Link> involves. Include
         the number of elements, the shading you like and where the piece would sit.
       </p>
       <p>

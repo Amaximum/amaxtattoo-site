@@ -1,4 +1,6 @@
 import { BookingForm } from "@/components/booking-form";
+import { BookingLink } from "@/components/booking-navigation";
+import Link from "next/link";
 import { StudioPhone } from "@/components/studio-phone";
 import { siteConfig } from "@/content/site-content";
 import { getPageMetadata } from "@/lib/location-metadata";
@@ -19,7 +21,7 @@ export default function ContactPage() {
           "radial-gradient(ellipse at 30% 10%, rgba(124,58,237,0.1) 0%, transparent 50%), #03020a",
       }}
     >
-      <div className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-16 lg:px-8">
 
         <header className="mb-8">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">
@@ -34,11 +36,11 @@ export default function ContactPage() {
         <div className="space-y-8">
 
           {/* Contact info */}
-          <section className="glass rounded-2xl p-7">
+          <section className="glass rounded-2xl p-5 sm:p-7">
             <p className="leading-relaxed text-white/80">{siteConfig.bookingNote}</p>
-            <a href="#booking" className="primary-cta mt-4">
+            <BookingLink source="contact" className="primary-cta mt-4">
               Go to the consultation form
-            </a>
+            </BookingLink>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-violet-400">Email</p>
@@ -56,7 +58,10 @@ export default function ContactPage() {
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-violet-400">Studio location</p>
                 <p className="mt-1 text-white/65">{siteConfig.serviceArea}</p>
-                <p className="mt-2 text-white/80">Please confirm studio hours and the address before your visit.</p>
+                <p className="mt-2 text-white/80">
+                  Confirm the address and time with us before you travel.{" "}
+                  <Link href="/locations/aurora" className="text-violet-200 underline">What should I bring to the studio?</Link>
+                </p>
               </div>
             </div>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">

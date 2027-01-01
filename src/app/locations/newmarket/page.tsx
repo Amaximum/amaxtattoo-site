@@ -10,8 +10,8 @@ export default function NewmarketPage() {
       slug="newmarket"
       photos={[39, 4, 9, 36, 3, 12, 28, 45]}
       heading="Your first tattoo: start with one detail"
-      question="Do I need to pick an artist first?"
-      answer="No. If a particular line, shape or use of colour draws you in, send the photo number. Ask which artist made it and whether they’d be a good fit for your idea."
+      question="Do I need to pick an artist before coming from Newmarket?"
+      answer="No. Choose a photo that shows the linework or colour you like. Include its number in your enquiry and ask which artist made it and when you could meet them in Aurora."
     >
       <p>
         A simple outline and a miniature scene ask different things of the same patch of skin.
@@ -23,7 +23,8 @@ export default function NewmarketPage() {
       <p>
         Before leaving Newmarket, ask whether your first visit to Aurora would be a
         conversation or a tattoo session. Include a rough size, the part of your body you’re
-        considering and any questions about <Link href="/faq#pricing">the estimate</Link>.
+        considering for your <Link href="/#custom-tattoos">custom tattoo</Link> and any
+        questions about <Link href="/faq#pricing">the estimate</Link>.
       </p>
     </LocationLandingPage>
   );

@@ -13,7 +13,7 @@ function escapeHtml(value: string) {
 }
 
 function failure(error: string, status: number) {
-  return NextResponse.json({ error }, { status });
+  return NextResponse.json({ error }, { status, headers: { "Cache-Control": "private, no-store" } });
 }
 
 function deliveryError(reason: string, status = 502) {

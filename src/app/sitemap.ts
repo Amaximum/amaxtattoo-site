@@ -2,8 +2,8 @@ import { MetadataRoute } from "next";
 import { serviceLocations, siteConfig } from "@/content/site-content";
 import { portfolio } from "@/content/portfolio";
 
-// Date of the shared content and contact revision, not the time of each build.
-const lastModified = "2026-12-31";
+// Date of the editorial revision, not the time of each build.
+const lastModified = "2027-01-01";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.domain;
